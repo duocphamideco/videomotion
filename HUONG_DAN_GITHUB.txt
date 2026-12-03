@@ -1,0 +1,9 @@
+MOTION STUDIO · MR DŨNG — ĐƯA LÊN GITHUB PAGES
+1. Tạo repo mới trên github.com (ví dụ: motion-studio), để Public.
+2. Bấm "Add file" > "Upload files", kéo thả TẤT CẢ file trong thư mục này (index.html, manifest.json, sw.js, icon-*.png) > Commit.
+3. Vào Settings > Pages > Source: "Deploy from a branch", Branch: main, thư mục / (root) > Save.
+4. Đợi 1-2 phút, link có dạng: https://<tên-github>.github.io/motion-studio/
+5. Android (Chrome): mở link > menu ⋮ > "Cài đặt ứng dụng" / "Thêm vào màn hình chính".
+Mật khẩu: minhtriet2026 (tích "Ghi nhớ" để không phải nhập lại).
+Cập nhật bản mới: upload đè index.html; mở lại ứng dụng 2 lần để nhận bản mới.
+LƯU Ý: repo Public thì ai có link cũng xem được mã (kể cả khoá Kie trong file).
