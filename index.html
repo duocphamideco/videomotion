@@ -1,0 +1,287 @@
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- ===== IDECO MOTION STUDIO v3 (MR DŨNG - Video cao cấp / chuẩn) — mở từ nút 🎬 VIDEO MOTION trong AI-AGENT-IDECO, hoặc mở trực tiếp file ===== -->
+<style>
+#mo{border:0;margin:0;padding:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#070d1c;color:#e8f0ff;font:14px system-ui}
+#mo .w{display:flex;height:100%;flex-wrap:wrap;overflow:auto}#mo .l{width:390px;max-width:100%;padding:16px;box-sizing:border-box;overflow:auto;border-right:1px solid #1e2b4a;max-height:100%}
+#mo .r{flex:1;min-width:300px;display:flex;flex-direction:column;padding:16px;box-sizing:border-box;gap:10px}
+#mo h3{margin:0 0 6px;font-size:18px}#mo h4{margin:14px 0 2px;font-size:13px;color:#7dd3fc;border-top:1px solid #1e2b4a;padding-top:10px}
+#mo label{display:block;font-size:12px;color:#9fb3d9;margin:8px 0 4px}#mo label.ck{display:flex;gap:6px;align-items:center;color:#dbe7ff;font-size:13px}
+#mo textarea,#mo select,#mo input[type=text],#mo input[type=file]{width:100%;box-sizing:border-box;background:#0c1630;color:#fff;border:1px solid #2a3c66;border-radius:10px;padding:8px;font:14px system-ui}
+#mo textarea{min-height:90px;resize:vertical}#mo .row{display:flex;gap:8px}#mo .row>*{flex:1;min-width:0}
+#mo button.b{border:0;border-radius:10px;padding:10px 12px;margin-top:8px;font:600 13px system-ui;cursor:pointer;background:#1e7bff;color:#fff}
+#mo button.g{background:#16233f;border:1px solid #2a3c66}#mo button:disabled{opacity:.5;cursor:wait}#mo .full{width:100%}
+#mo .st{font-size:12px;color:#9fb3d9;min-height:16px;margin-top:8px;white-space:pre-wrap}
+#mo .thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#mo .thumbs div{position:relative}#mo .thumbs img{width:58px;height:58px;object-fit:cover;border-radius:8px;border:1px solid #2a3c66}
+#mo .thumbs span{position:absolute;top:-6px;right:-6px;background:#e11d48;color:#fff;border-radius:50%;width:18px;height:18px;font-size:12px;line-height:18px;text-align:center;cursor:pointer}
+#mo .stage{flex:1;display:flex;align-items:center;justify-content:center;background:#02060f;border-radius:14px;overflow:hidden;position:relative;min-height:260px}
+#mo .frame{position:absolute;transform-origin:center center;background:#000}#mo iframe{border:0;width:100%;height:100%;display:block}
+#mo .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#mo .ctl button{margin:0}#mo input[type=range]{flex:1;min-width:120px}
+#mo .x{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;z-index:2}
+#mo-gate{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#0b2f6b,#040b1d);padding:16px;box-sizing:border-box}
+#mo-gate form{width:100%;max-width:340px;background:#0b1730ee;border:1px solid #2fa8ff55;border-radius:18px;padding:24px 20px;text-align:center;box-shadow:0 0 40px #1e90ff44}
+#mo-gate .pw{position:relative}#mo-gate input[type=password],#mo-gate input[type=text]{width:100%;box-sizing:border-box;padding:12px 44px 12px 14px;border-radius:12px;border:1px solid #2fa8ff88;background:#06122a;color:#fff;font-size:16px}
+#mo-gate .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:#9fb3d9;font-size:18px;cursor:pointer;padding:6px}
+#mo-gate .err{color:#ff8a8a;font-size:13px;min-height:18px;margin-top:8px}
+#mo .info{font-size:12px;color:#9fb3d9}#mo .hide{display:none!important}
+</style>
+<div id="mo" popover="manual"><button class="x" id="mo-x" title="Đóng">✕</button>
+<div id="mo-gate"><form id="mo-gf" autocomplete="on"><h3 style="margin:0 0 4px">🔐 Motion Studio</h3><div class="info" style="margin-bottom:12px">Nhập mật khẩu để sử dụng</div>
+<div class="pw"><input id="mo-gp" type="password" placeholder="Mật khẩu" autocomplete="current-password"><button type="button" class="eye" id="mo-eye" title="Hiện / ẩn mật khẩu">👁</button></div>
+<label class="ck" style="justify-content:center;margin-top:10px"><input type="checkbox" id="mo-rem" checked> Ghi nhớ trên máy này</label>
+<button class="b full" type="submit">Vào ứng dụng</button><div class="err" id="mo-ge"></div></form></div><div class="w">
+<div class="l"><h3>🎬 Motion Studio · <span id="mo-mn">MR DŨNG - Video cao cấp</span></h3>
+<div class="row"><div><label>Model AI</label><select id="mo-m"><option value="carbon">MR DŨNG - Video cao cấp</option><option value="neon">MR DŨNG - Video chuẩn</option></select></div>
+<div><label>Bộ chuyển động</label><select id="mo-lib"><option value="gsap">GSAP – chuyển động mượt chuyên nghiệp</option><option value="pixi">PixiJS – hiệu ứng ánh sáng, hạt (WebGL nhanh)</option><option value="three">3D three.js – dựng ảnh thành 3D</option></select></div></div>
+<label>Mô tả video motion</label><textarea id="mo-p" placeholder="VD: Video giới thiệu kem chống nắng UVS: tiêu đề bay vào, 3 ưu điểm hiện lần lượt, logo và hotline ở cuối, tông xanh dương sang trọng"></textarea>
+<div class="row"><div><label>Thời lượng (giây)</label><input id="mo-d" type="text" inputmode="numeric" placeholder="Tự động"></div>
+<div><label>Khung hình</label><select id="mo-a"><option value="16:9">16:9 ngang</option><option value="9:16">9:16 dọc</option><option value="1:1">1:1 vuông</option><option value="4:5">4:5 Facebook</option></select></div>
+<div><label>Chất lượng</label><select id="mo-q"><option value="1080">1080p</option><option value="720">720p</option></select></div></div>
+<div class="info">Để trống thời lượng = tự động (theo giọng đọc, hoặc AI tự chọn). Tối đa 600 giây.</div>
+<label>Phong cách</label><select id="mo-s"><option>Hiện đại, sang trọng</option><option>Năng động, trẻ trung</option><option>Kinetic typography (chữ chuyển động)</option><option>Infographic số liệu</option><option>Tối giản, doanh nghiệp</option><option>Quảng cáo sản phẩm điện ảnh</option></select>
+<h4>🖼 Ảnh tham chiếu</h4>
+<input id="mo-img" type="file" accept="image/*" multiple><div class="thumbs" id="mo-th"></div>
+<label class="ck"><input type="checkbox" id="mo-use" checked> Đưa ảnh vào video (logo, sản phẩm…); bỏ chọn = chỉ tham khảo phong cách</label>
+<h4>🎙 Lồng tiếng / Thuyết minh</h4>
+<select id="mo-vm"><option value="none">Không lồng tiếng</option><option value="auto">AI viết lời thuyết minh + AI đọc</option><option value="own">AI đọc lời tôi nhập</option><option value="file">Dùng file giọng đọc của tôi (đính kèm audio)</option></select>
+<div id="mo-vfile" class="hide"><label>File giọng đọc (mp3, wav, m4a…) — video sẽ dựng khớp theo file này</label><input id="mo-vf" type="file" accept="audio/*"></div>
+<textarea id="mo-vt" class="hide" style="min-height:70px"></textarea>
+<div id="mo-vr" class="hide"><div class="row"><div><label>Giọng</label><select id="mo-vv"><option value="Fola|nữ">Nữ · ấm áp</option><option value="Aoede|nữ">Nữ · nhẹ nhàng</option><option value="Kore|nữ">Nữ · chắc, rõ</option><option value="Charon|nam">Nam · trầm ấm</option><option value="Puck|nam">Nam · trẻ trung</option></select></div>
+<div><label>Vùng miền</label><select id="mo-vreg"><option value="nam">Miền Nam (Sài Gòn)</option><option value="bac">Miền Bắc (Hà Nội)</option><option value="trung">Miền Trung (Huế – Đà Nẵng)</option></select></div></div>
+<div class="row"><div><label>Máy đọc</label><select id="mo-tm"><option value="google/gemini-3-8-flash-tts">Chuẩn giọng vùng miền (Flash)</option><option value="google/gemini-3-8-flash-lite-tts">Nhanh, tiết kiệm (Flash-Lite)</option></select></div></div>
+<label>Yêu cầu lồng tiếng (prompt cho AI đọc)</label><textarea id="mo-vp" style="min-height:56px" placeholder="VD: đọc hào hứng như quảng cáo TV, nhấn mạnh tên UVS, chậm lại ở câu cuối"></textarea>
+<button class="b g full" id="mo-vtest" type="button">🎧 Tạo &amp; nghe thử giọng</button></div>
+<label class="ck"><input type="checkbox" id="mo-sub" checked> Hiện phụ đề theo lời thoại</label>
+<label>Nhạc nền (tuỳ chọn)</label><input id="mo-au" type="file" accept="audio/*">
+<div class="row"><div><label>Âm lượng nhạc nền: <b id="mo-mvv">25%</b></label><input id="mo-mv" type="range" min="0" max="100" value="25"></div></div>
+<button class="b full" id="mo-go" type="button">✨ Tạo video motion</button>
+<h4>✏️ Sửa video</h4><textarea id="mo-e" style="min-height:56px" placeholder="VD: đổi nền đỏ cam, chữ to hơn, chuyển cảnh nhanh hơn"></textarea>
+<button class="b g full" id="mo-ed" type="button">✏️ Sửa theo yêu cầu</button>
+<h4>💰 Credit Kie</h4>
+<div class="row"><div><label>Đơn giá (đồng / 1 credit)</label><input id="mo-rate" type="text" inputmode="decimal" value="130"></div><div><label>Credit còn lại</label><input id="mo-bal" type="text" readonly value="…"></div></div>
+<div class="info" id="mo-cost">Video gần nhất: chưa có</div>
+<div class="info" id="mo-log" style="margin-top:6px;max-height:140px;overflow:auto"></div>
+<button class="b g full" id="mo-cr" type="button">🔄 Cập nhật credit</button>
+<div class="st" id="mo-st"></div></div>
+<div class="r"><div class="stage" id="mo-stage"><div class="frame" id="mo-fr"><iframe id="mo-if" sandbox="allow-scripts allow-same-origin"></iframe></div></div>
+<div class="ctl"><button class="b" id="mo-pl" type="button">▶ Phát</button><input id="mo-sk" type="range" min="0" max="1000" value="0"><span id="mo-t">0.0s</span></div>
+<div class="ctl"><button class="b" id="mo-rec" type="button">⏺ Xuất video MP4</button><button class="b g" id="mo-dl" type="button">⬇ HTML</button><button class="b g" id="mo-hf" type="button">⬇ Gói HyperFrames</button><button class="b g" id="mo-va" type="button">⬇ Giọng đọc</button><span class="info" id="mo-res"></span></div>
+</div></div></div>
+<script>
+(function(){
+if(window.__IDECO_MOTION_STUDIO__)return;window.__IDECO_MOTION_STUDIO__=true;
+var KEY='6a11cd4b360b77e7cd515b8296a00e6a';
+var MODELS={carbon:{name:'MR DŨNG - Video cao cấp',url:'https://api.kie.ai/gemini-4-carbon-openai/v1/chat/completions',model:'gemini-4-carbon'},
+ neon:{name:'MR DŨNG - Video chuẩn',url:'https://api.kie.ai/gemini-4-neon-openai/v1/chat/completions',model:'gemini-4-neon'}};
+var REGION={
+ nam:{scene:'Thu âm thuyết minh tại TP.HCM, người đọc là người Sài Gòn chính gốc.',ctx:'Người đọc sinh ra và lớn lên ở Sài Gòn, chỉ nói giọng miền Nam.',
+  style:'GIỌNG MIỀN NAM SÀI GÒN/TP.HCM CHUẨN: "v" đọc gần "d", "gi/d/r" mềm, thanh hỏi và ngã đọc giống nhau, vần "-anh" đọc "-ăn", "-ên/-ênh" đọc "-ơn"; ngữ điệu mềm, ấm, tự nhiên như người Sài Gòn nói. TUYỆT ĐỐI KHÔNG dùng giọng Bắc Hà Nội, KHÔNG giọng Trung, không giọng phát thanh miền Bắc.'},
+ bac:{scene:'Thu âm thuyết minh tại Hà Nội, người đọc là người Hà Nội chính gốc.',ctx:'Người đọc sinh ra và lớn lên ở Hà Nội, chỉ nói giọng Bắc chuẩn.',
+  style:'GIỌNG BẮC HÀ NỘI CHUẨN: phân biệt rõ đủ 6 thanh, hỏi – ngã tách bạch, "d/gi/r" đọc "z", "tr/ch" và "s/x" theo chuẩn Hà Nội; ngữ điệu chuẩn mực như phát thanh viên VTV. TUYỆT ĐỐI KHÔNG dùng giọng miền Nam, KHÔNG giọng Trung.'},
+ trung:{scene:'Thu âm thuyết minh tại Huế – Đà Nẵng, người đọc là người miền Trung chính gốc.',ctx:'Người đọc sinh ra và lớn lên ở Huế, chỉ nói giọng miền Trung.',
+  style:'GIỌNG MIỀN TRUNG (HUẾ – ĐÀ NẴNG) CHUẨN: thanh điệu trầm, hỏi/ngã/nặng đọc gần nhau và trầm xuống, ngữ điệu dịu, chậm rãi đặc trưng Huế nhưng vẫn rõ chữ để người cả nước nghe hiểu. TUYỆT ĐỐI KHÔNG dùng giọng Bắc Hà Nội, KHÔNG giọng Sài Gòn.'}};
+var $=function(i){return document.getElementById(i)};
+var S={html:'',W:1920,H:1080,dur:15,imgs:[],voice:null,cues:[],music:null,lastPrompt:''};
+function st(t){$('mo-st').textContent=t;}
+function M(){return MODELS[$('mo-m').value]||MODELS.carbon;}
+function lib(){return $('mo-lib').value;}
+function raise(el){try{if(el.matches(':popover-open'))el.hidePopover();el.showPopover();}catch(e){}}
+$('mo-x').onclick=function(){stopAll();$('mo').hidePopover();};
+$('mo-m').onchange=function(){$('mo-mn').textContent=M().name;};
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)});}
+/* ---------- kích thước ---------- */
+function size(){var q=+$('mo-q').value,a=$('mo-a').value.split(':').map(Number),W,H;
+ if(a[0]>=a[1]){H=q;W=Math.round(q*a[0]/a[1]/2)*2;}else{W=q;H=Math.round(q*a[1]/a[0]/2)*2;}
+ S.W=W;S.H=H;$('mo-res').textContent=W+'×'+H;fit();}
+['mo-a','mo-q'].forEach(function(i){$(i).onchange=size;});
+function fit(){var s=$('mo-stage'),fr=$('mo-fr');fr.style.width=S.W+'px';fr.style.height=S.H+'px';var k=Math.min(s.clientWidth/S.W,s.clientHeight/S.H)||.3;fr.style.transform='scale('+k+')';}
+window.addEventListener('resize',fit);
+function reqDur(){var v=parseFloat(String($('mo-d').value).replace(',','.'));return v>0?Math.min(600,Math.max(2,v)):0;}
+/* ---------- giao diện lồng tiếng ---------- */
+function vmUI(){var v=$('mo-vm').value;$('mo-vt').classList.toggle('hide',v==='none');$('mo-vr').classList.toggle('hide',v==='none'||v==='file');$('mo-vfile').classList.toggle('hide',v!=='file');
+ $('mo-vt').placeholder=v==='own'?'Nhập lời lồng tiếng của bạn':v==='file'?'Lời thoại trong file (tuỳ chọn). Để trống: AI tự nghe file và chép lời kèm mốc thời gian':'Lời thuyết minh (để trống: AI tự viết khi bấm Tạo; sửa được)';}
+$('mo-vm').onchange=vmUI;
+$('mo-vf').onchange=function(){S.voice=null;};
+$('mo-mv').oninput=function(){$('mo-mvv').textContent=this.value+'%';};
+$('mo-au').onchange=function(){var f=this.files[0];S.music=null;if(!f)return;f.arrayBuffer().then(function(b){S.music={buf:b};});};
+/* ---------- ảnh tham chiếu ---------- */
+$('mo-img').onchange=function(){Array.from(this.files).slice(0,8).forEach(function(f){var rd=new FileReader();rd.onload=function(){shrink(rd.result,1600).then(function(d){S.imgs.push({name:f.name,data:d,url:''});thumbs();});};rd.readAsDataURL(f);});this.value='';};
+function shrink(d,max){return new Promise(function(res){var im=new Image();im.onload=function(){var k=Math.min(1,max/Math.max(im.width,im.height));if(k===1&&d.length<1.5e6)return res(d);
+ var c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL(/png/.test(d.slice(0,30))?'image/png':'image/jpeg',.9));};im.onerror=function(){res(d)};im.src=d;});}
+function thumbs(){var t=$('mo-th');t.innerHTML='';S.imgs.forEach(function(x,i){var d=document.createElement('div');d.innerHTML='<img title="Ảnh '+(i+1)+'"><span>×</span>';d.firstChild.src=x.data;d.lastChild.onclick=function(){S.imgs.splice(i,1);thumbs();};t.appendChild(d);});}
+function upload64(data,path,name){return fetch('https://kieai.redpandaai.co/api/file-base64-upload',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEY},body:JSON.stringify({base64Data:data,uploadPath:path,fileName:name})})
+ .then(function(r){return r.json()}).then(function(j){var d=j&&j.data||j,u=d&&(d.downloadUrl||d.fileUrl||d.url);if(!u)throw new Error('Không tải được tệp lên Kie');return u;});}
+function upload(x,i){if(x.url)return Promise.resolve(x.url);var mime=(x.data.match(/^data:([^;]+)/)||[])[1]||'image/jpeg',ext=/png/.test(mime)?'png':/webp/.test(mime)?'webp':'jpg';
+ return upload64(x.data,'triet/motion-references','motion-'+Date.now()+'-'+(i+1)+'.'+ext).then(function(u){x.url=u;return u;});}
+/* ---------- gọi AI (Carbon / Neon) ---------- */
+function call(msgs,effort){var m=M();return fetch(m.url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEY},
+ body:JSON.stringify({model:m.model,messages:msgs,stream:false,reasoning_effort:effort||'medium',include_thoughts:false})})
+ .then(function(r){return r.json().then(function(j){if(!r.ok||j.error||(j.code&&j.code!==200&&!j.choices))throw new Error((j.error&&(j.error.message||j.error))||j.msg||('HTTP '+r.status));
+ var c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(Array.isArray(c))c=c.map(function(p){return p.text||''}).join('');if(!c)throw new Error(m.name+' không trả nội dung');return c;});});}
+/* ---------- giọng đọc KIE TTS: khoá vùng miền ---------- */
+async function tts(text){var R=REGION[$('mo-vreg').value]||REGION.nam,vv=$('mo-vv').value.split('|'),extra=$('mo-vp').value.trim();
+ var c=await fetch('https://api.kie.ai/api/v1/jobs/createTask',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEY},body:JSON.stringify({model:$('mo-tm').value,input:{temperature:.55,
+  scene:R.scene+' Thuyết minh cho video giới thiệu/quảng cáo của công ty IDECO.',sample_context:R.ctx+' Giọng '+vv[1]+'.',
+  speakers:[{speaker_id:'Speaker 1',voice_name:vv[0]}],dialogue_turns:[{speaker_id:'Speaker 1',style:R.style+' Người đọc là '+vv[1]+'. Thuyết minh tiếng Việt rõ chữ, nhịp đều, ngắt nghỉ tự nhiên, đọc rõ số và tên thương hiệu.'+(extra?' YÊU CẦU THÊM: '+extra+' (vẫn giữ đúng giọng vùng miền đã nêu).':''),text:text}]}})});
+ var j=await c.json().catch(function(){return{}});if(!c.ok||Number(j.code||200)!==200)throw new Error('Giọng đọc: '+(j.msg||('HTTP '+c.status)));
+ var id=j.data&&j.data.taskId;if(!id)throw new Error('Giọng đọc không trả mã tác vụ');
+ for(var n=0;n<150;n++){await sleep(n?1200:600);var r=await fetch('https://api.kie.ai/api/v1/jobs/recordInfo?taskId='+encodeURIComponent(id),{headers:{Authorization:'Bearer '+KEY},cache:'no-store'});
+  var d=(await r.json().catch(function(){return{}})).data||{},s=String(d.state||'').toLowerCase();
+  if(s==='fail')throw new Error('Giọng đọc lỗi: '+(d.failMsg||d.failCode||''));
+  if(s==='success'){var o={};try{o=JSON.parse(d.resultJson||'{}')}catch(e){}var u=o.resultUrls||o.result_urls||o.urls||o.url;u=Array.isArray(u)?u[0]:u;if(!u)throw new Error('Giọng đọc không trả file');return u;}}
+ throw new Error('Giọng đọc quá thời gian');}
+async function decodeDur(buf){var ac=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100);return (await ac.decodeAudioData(buf.slice(0))).duration;}
+async function loadVoice(url){var v={url:url,buf:null,dur:0};
+ try{var r=await fetch(url);if(r.ok){v.buf=await r.arrayBuffer();v.blob=URL.createObjectURL(new Blob([v.buf]));v.dur=await decodeDur(v.buf);}}catch(e){}
+ if(!v.dur)v.dur=await new Promise(function(res){var a=new Audio();a.preload='metadata';a.onloadedmetadata=function(){res(a.duration||0)};a.onerror=function(){res(0)};a.src=url;});
+ return v;}
+async function loadVoiceFile(f){var buf=await f.arrayBuffer(),v={buf:buf,url:URL.createObjectURL(f),blob:URL.createObjectURL(f),dur:await decodeDur(buf),file:f,name:f.name};return v;}
+function makeCues(text,total,offset){var parts=text.replace(/\s+/g,' ').trim().split(/(?<=[.!?…;:])\s+|\n+/).filter(Boolean),out=[];
+ parts.forEach(function(p){var w=p.split(' ');for(var i=0;i<w.length;i+=12)out.push(w.slice(i,i+12).join(' '));});
+ var L=out.reduce(function(a,b){return a+b.length},0)||1,t=offset;return out.map(function(s){var d=total*s.length/L,c={start:+t.toFixed(2),end:+(t+d).toFixed(2),text:s};t+=d;return c;});}
+function parseTimed(t,off,total){var out=[];t.split(/\n+/).forEach(function(l){var m=l.match(/\[?\s*([\d.,:]+)\s*[-–→>]+\s*([\d.,:]+)\s*\]?\s*(.+)/);if(!m)return;
+ function sec(x){x=x.replace(',','.');var p=x.split(':').map(Number);return p.reduce(function(a,b){return a*60+b},0);}
+ var a=sec(m[1]),b=sec(m[2]);if(b>a&&a<=total+1)out.push({start:+(a+off).toFixed(2),end:+(Math.min(b,total)+off).toFixed(2),text:m[3].trim()});});return out;}
+async function transcribe(v){var b64=await new Promise(function(res){var rd=new FileReader();rd.onload=function(){res(String(rd.result).split(',')[1])};rd.readAsDataURL(v.file);});
+ var fmt=/wav/i.test(v.name)?'wav':'mp3';
+ var t=await call([{role:'user',content:[{type:'text',text:'Nghe file âm thanh tiếng Việt (dài '+v.dur.toFixed(1)+' giây) và chép lại lời nói thành phụ đề. Mỗi dòng đúng dạng: [giây_bắt_đầu-giây_kết_thúc] câu. Mốc tính bằng giây thập phân từ đầu file. Chỉ trả về các dòng.'},{type:'input_audio',input_audio:{data:b64,format:fmt}}]}],'low');
+ return t.replace(/```\w*|```/g,'').trim();}
+async function narrationText(desc,target){
+ var t=await call([{role:'user',content:'Viết lời thuyết minh tiếng Việt cho video motion sau. '+(target?'Độ dài đọc khoảng '+target+' giây (~'+Math.round(target*2.6)+' từ). ':'Độ dài phù hợp nội dung (thường 15–45 giây). ')+'Câu ngắn, giàu hình ảnh, chuẩn văn quảng cáo, không ghi chú, không tiêu đề, chỉ trả lời thoại.\nMô tả video: '+desc}],'low');
+ return t.replace(/```\w*|```/g,'').replace(/^\s*(lời thuyết minh|thuyết minh)\s*:\s*/i,'').trim();}
+/* chuẩn bị giọng đọc theo chế độ; trả về thời lượng đề xuất */
+async function prepVoice(desc,D){var vm=$('mo-vm').value;
+ if(vm==='none'){S.voice=null;S.cues=[];return D;}
+ if(vm==='file'){var f=$('mo-vf').files[0];if(!f)throw new Error('Chọn file giọng đọc trước.');
+  if(!S.voice||S.voice.file!==f){st('⏳ Đang đọc file giọng…');S.voice=await loadVoiceFile(f);}
+  var txt=$('mo-vt').value.trim(),cues=[];
+  if(/^\s*\[?\s*[\d.,:]+\s*[-–]/.test(txt))cues=parseTimed(txt,.5,S.voice.dur);
+  if(!cues.length&&!txt){st('⏳ '+M().name+' đang nghe file và chép lời có mốc thời gian…');try{var tt=await transcribe(S.voice);$('mo-vt').value=tt;cues=parseTimed(tt,.5,S.voice.dur);}catch(e){throw new Error('AI chưa nghe được file ('+e.message+'). Hãy dán lời thoại trong file vào ô lời thoại rồi bấm Tạo lại.');}}
+  if(!cues.length)cues=makeCues(txt,S.voice.dur,.5);
+  S.voice.text=cues.map(function(c){return c.text}).join(' ');S.cues=cues;
+ }else{var txt2=$('mo-vt').value.trim();
+  if(!txt2){if(vm==='own')throw new Error('Nhập lời lồng tiếng trước.');st('⏳ '+M().name+' đang viết lời thuyết minh…');txt2=await narrationText(desc,D?Math.max(3,D-1.5):0);$('mo-vt').value=txt2;}
+  var key=txt2+'|'+$('mo-vv').value+'|'+$('mo-vreg').value+'|'+$('mo-tm').value+'|'+$('mo-vp').value;
+  if(!S.voice||S.voice.key!==key){st('⏳ Đang tạo giọng đọc '+$('mo-vreg').selectedOptions[0].text+'…');S.voice=await loadVoice(await tts(txt2));S.voice.key=key;}
+  S.voice.text=txt2;S.cues=makeCues(txt2,S.voice.dur,.5);}
+ if(!D)D=Math.ceil(S.voice.dur+1.5);else if(D<S.voice.dur+.5)st('⚠ Giọng đọc dài '+S.voice.dur.toFixed(1)+'s, hơn thời lượng bạn nhập.');
+ return D;}
+$('mo-vtest').onclick=function(){return __moTrack('Nghe thử giọng',vtRun);};
+async function vtRun(){busy(true);try{var D=await prepVoice($('mo-p').value||'video giới thiệu công ty IDECO',reqDur());if(S.voice.url)new Audio(S.voice.blob||S.voice.url).play();st('✔ Giọng đọc '+S.voice.dur.toFixed(1)+'s. Bấm Tạo video để dựng hình khớp giọng.');}catch(e){st('❌ '+e.message);}busy(false);};
+/* ---------- prompt dựng video ---------- */
+function common(){return '- Chữ tiếng Việt có dấu, lớn, dễ đọc, nằm trong vùng an toàn; phân cảnh rõ, chuyển cảnh mượt, easing chuyên nghiệp; hình minh hoạ phải khớp với lời thoại tại cùng thời điểm.\n- Không chèn <audio>/<video>; âm thanh do hệ thống ghép riêng.\n- Phụ đề (nếu được yêu cầu): khối ở 1/6 dưới khung, nền mờ, mỗi câu hiện/ẩn ĐÚNG mốc start/end giây.';}
+function sys(){var L=lib();
+ return 'Bạn là đạo diễn motion graphics, viết video bằng HTML + GSAP theo chuẩn HyperFrames. TRẢ VỀ DUY NHẤT một tài liệu HTML hoàn chỉnh trong khối ```html```.\nQUY TẮC BẮT BUỘC:\n'+
+ '- <body> cố định '+S.W+'x'+S.H+' px, margin 0, overflow hidden. Gốc: <div id="stage" data-composition-id="main" data-width="'+S.W+'" data-height="'+S.H+'" data-duration="D">.\n'+
+ '- Nạp GSAP 3.12.5 từ https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js (plugin GSAP cùng phiên bản trên cdnjs được phép). Font từ Google Fonts.\n'+
+ (L==='three'?'- DÙNG 3D three.js r128: https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js. Renderer antialias, setPixelRatio(1), đúng khung, nằm dưới lớp chữ. KHÔNG requestAnimationFrame: chuyển động 3D do tl điều khiển, gọi renderer.render(scene,camera) trong tl.eventCallback("onUpdate") và 1 lần lúc đầu (chờ texture tải xong rồi render lại). DỰNG ẢNH THÀNH 3D: mỗi ảnh tham chiếu là texture (TextureLoader, crossOrigin "anonymous") đặt lên mặt phẳng/khối hộp sản phẩm/thẻ bo góc trong không gian 3D; tạo chiều sâu bằng nhiều lớp parallax, camera dolly/orbit chậm, xoay nhẹ, đổ bóng, phản chiếu sàn, ánh sáng studio (Ambient+Directional+Spot), MeshPhysicalMaterial bóng bẩy. Có thể dùng hạt bụi sáng (Points) cho chiều sâu.\n':L==='pixi'?'- DÙNG PixiJS 7.3.2: https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.3.2/pixi.min.js. new PIXI.Application({width,height,antialias:true,autoStart:false,backgroundAlpha:0}), canvas nằm dưới lớp chữ HTML. app.ticker.stop(); mọi thuộc tính sprite/hạt/bộ lọc do tl tween và gọi app.renderer.render(app.stage) trong tl.eventCallback("onUpdate"). Tạo hiệu ứng ánh sáng, hạt lấp lánh, gradient chuyển động, blur/glow (BlurFilter, ColorMatrixFilter), ảnh tham chiếu làm Sprite (Assets.load) với hiệu ứng zoom/ken-burns/parallax. Hạt dùng vị trí tính từ chỉ số (không random).\n':'- Vẽ bằng CSS/SVG/canvas; dùng plugin GSAP miễn phí (MotionPathPlugin, TextPlugin cùng phiên bản trên cdnjs) để chữ và đường chuyển động mượt.\n')+
+ '- DUY NHẤT một timeline: const tl=gsap.timeline({paused:true}); window.__tl=tl; window.__timelines={main:tl}; tổng thời lượng ĐÚNG D giây (tl.set({},{},D) ở cuối). KHÔNG tự play, KHÔNG setTimeout/requestAnimationFrame, KHÔNG random, KHÔNG repeat:-1.\n'+common();}
+function userMsg(desc,D,autoDur){var t='Thời lượng D = '+(autoDur?'bạn tự chọn hợp lý (5–60 giây), ghi đúng vào data-duration và timeline':D+' giây')+'. Phong cách: '+$('mo-s').value+'.\nYêu cầu: '+desc;
+ if(S.voice&&S.cues.length)t+='\n\nLỜI THOẠI (giọng đọc dài '+S.voice.dur.toFixed(1)+'s, bắt đầu ở giây 0.5) — dựng cảnh KHỚP từng câu theo mốc:\n'+S.cues.map(function(c){return '['+c.start+'-'+c.end+'] '+c.text}).join('\n');
+ if(S.voice&&$('mo-sub').checked)t+='\n\nHIỂN THỊ PHỤ ĐỀ đúng các mốc trên.';
+ var parts=[{type:'text',text:t}];
+ if(S.imgs.length){var use=$('mo-use').checked;parts[0].text+='\n\nẢNH THAM CHIẾU ('+S.imgs.length+' ảnh, xem kèm theo thứ tự). '+(use?'ĐƯA các ảnh này vào video bằng đúng URL sau, giữ nguyên tỉ lệ, không méo:\n'+S.imgs.map(function(x,i){return 'Ảnh '+(i+1)+': '+x.url}).join('\n'):'Chỉ tham khảo phong cách, màu sắc, bố cục; không chèn trực tiếp.');
+  S.imgs.forEach(function(x){parts.push({type:'image_url',image_url:{url:x.url}});});}
+ return parts;}
+function extract(t){var m2=t.match(/```html\s*([\s\S]*?)```/i)||t.match(/```\s*(<!DOCTYPE[\s\S]*?)```/i);var h=(m2?m2[1]:t).trim();if(!/<html|<!doctype/i.test(h))throw new Error(M().name+' không trả về HTML hợp lệ');return h;}
+/* ---------- tạo / sửa ---------- */
+function busy(b){['mo-go','mo-ed','mo-rec','mo-vtest'].forEach(function(i){$(i).disabled=b;});}
+$('mo-go').onclick=function(){if(!$('mo-p').value.trim())return goRun();return __moTrack('Tạo video · '+M().name,goRun);};
+async function goRun(){var desc=$('mo-p').value.trim();if(!desc){st('Nhập mô tả video trước.');return;}
+ size();busy(true);stopAll();try{
+ var D=reqDur();
+ if(S.imgs.length){st('⏳ Đang tải '+S.imgs.length+' ảnh tham chiếu lên Kie…');await Promise.all(S.imgs.map(upload));}
+ D=await prepVoice(desc,D);
+ st('⏳ '+M().name+' đang dựng video ('+$('mo-lib').selectedOptions[0].text+') '+S.W+'×'+S.H+(D?' · '+D+'s':'')+'…');
+ S.lastPrompt=desc;S.lib=lib();S.dur=D||15;
+ var t=await call([{role:'system',content:sys()},{role:'user',content:userMsg(desc,D,!D)}],'medium');load(extract(t),D);
+ }catch(e){st('❌ '+e.message);}busy(false);};
+$('mo-ed').onclick=function(){if(!S.html||!$('mo-e').value.trim())return edRun();return __moTrack('Sửa video',edRun);};
+async function edRun(){var e=$('mo-e').value.trim();if(!S.html){st('Chưa có video để sửa.');return;}if(!e)return;busy(true);stopAll();st('⏳ '+M().name+' đang sửa…');
+ try{if(S.lib)$('mo-lib').value=S.lib;var parts=userMsg(S.lastPrompt,S.dur,false);var cur='```html\n'+S.html+'\n```';
+  parts[0].text='Video hiện tại:\n'+cur+'\nBối cảnh gốc:\n'+parts[0].text+'\n\nSỬA theo yêu cầu sau, giữ nguyên quy tắc, trả lại TOÀN BỘ mã: '+e;
+  var t=await call([{role:'system',content:sys()},{role:'user',content:parts}],'low');load(extract(t),S.dur);$('mo-e').value='';}catch(x){st('❌ '+x.message);}busy(false);};
+function load(h,D){S.html=h;var f=$('mo-if');f.srcdoc=h;f.onload=function(){var n=0;(function w(){var tl=tlx();if(!tl&&n++<40)return setTimeout(w,200);
+ if(!tl){st('⚠ Video chưa chạy được (thiếu timeline). Bấm Sửa với yêu cầu: "sửa lỗi để video chạy được".');return;}
+ S.dur=Math.max(D||0,tl.duration()||0)||S.dur;tl.progress(0).pause();show(0);
+ st('✔ Xong — '+S.dur.toFixed(1)+'s · '+S.W+'×'+S.H+(S.voice?' · có giọng đọc':'')+'. Bấm ▶ để xem, ⏺ để xuất MP4.');})();};fit();}
+function tlx(){try{return $('mo-if').contentWindow.__tl;}catch(e){return null;}}
+/* ---------- phát kèm âm thanh ---------- */
+var playing=false,t0=0,ac=null,nodes=[],fallbackAudio=null;
+function audioGraph(ctx,dest,offset){var list=[];
+ function add(buf,at,vol){if(!buf)return;return ctx.decodeAudioData(buf.slice(0)).then(function(b){var s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;g.gain.value=vol;s.connect(g);g.connect(dest);
+  var st0=at-offset;if(st0>=0)s.start(ctx.currentTime+st0);else if(-st0<b.duration)s.start(0,-st0);list.push(s);});}
+ return Promise.all([add(S.voice&&S.voice.buf,.5,1),add(S.music&&S.music.buf,0,$('mo-mv').value/100)]).then(function(){return list;});}
+function stopAll(){playing=false;$('mo-pl').textContent='▶ Phát';nodes.forEach(function(n){try{n.stop()}catch(e){}});nodes=[];if(ac){ac.close();ac=null;}if(fallbackAudio){fallbackAudio.pause();fallbackAudio=null;}}
+function tick(){var tl=tlx();if(!tl||!playing)return;var t=(performance.now()-t0)/1000;if(t>=S.dur){tl.progress(1);show(S.dur);stopAll();return;}tl.time(t);show(t);requestAnimationFrame(tick);}
+function show(t){$('mo-t').textContent=t.toFixed(1)+' / '+S.dur.toFixed(1)+'s';$('mo-sk').value=Math.round(t/S.dur*1000);}
+$('mo-pl').onclick=async function(){var tl=tlx();if(!tl)return;if(playing){stopAll();return;}var c=tl.time();if(c>=S.dur-.05)c=0;
+ ac=new AudioContext();nodes=await audioGraph(ac,ac.destination,c);
+ if(S.voice&&!S.voice.buf){fallbackAudio=new Audio(S.voice.url);if(c<.5)setTimeout(function(){fallbackAudio&&fallbackAudio.play()},(.5-c)*1000);else{fallbackAudio.currentTime=c-.5;fallbackAudio.play();}}
+ t0=performance.now()-c*1000;playing=true;$('mo-pl').textContent='⏸ Dừng';tick();};
+$('mo-sk').oninput=function(){var tl=tlx();if(!tl)return;stopAll();var t=$('mo-sk').value/1000*S.dur;tl.time(t);show(t);};
+/* ---------- xuất video MP4 (ghép giọng đọc + nhạc nền) ---------- */
+$('mo-rec').onclick=async function(){var tl=tlx();if(!tl){st('Chưa có video.');return;}stopAll();
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){st('Trình duyệt không hỗ trợ quay. Dùng Chrome/Edge trên máy tính.');return;}
+ busy(true);var fr=$('mo-fr'),ctx=null;
+ try{st('Chọn "Tab này" trong hộp thoại chia sẻ để quay…');
+  var ds=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30,width:{ideal:S.W*2},height:{ideal:S.H*2}},audio:false,preferCurrentTab:true,selfBrowserSurface:'include'});
+  var vt=ds.getVideoTracks()[0];if(window.CropTarget&&vt.cropTo)await vt.cropTo(await CropTarget.fromElement(fr));
+  var tracks=[vt];ctx=new AudioContext();var dest=ctx.createMediaStreamDestination();
+  var hasAudio=(S.voice&&S.voice.buf)||(S.music&&S.music.buf);if(hasAudio)tracks.push(dest.stream.getAudioTracks()[0]);
+  var mime=['video/mp4;codecs=avc1,mp4a','video/mp4','video/webm;codecs=vp9,opus','video/webm'].filter(function(m){return MediaRecorder.isTypeSupported(m)})[0];
+  var rec=new MediaRecorder(new MediaStream(tracks),{mimeType:mime,videoBitsPerSecond:S.H>=1080?10e6:6e6}),chunks=[];
+  rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};var done=new Promise(function(r){rec.onstop=r;});
+  tl.progress(0).pause();await sleep(700);
+  rec.start(200);if(hasAudio)nodes=await audioGraph(ctx,dest,0);var s0=performance.now();st('⏺ Đang quay '+S.dur.toFixed(1)+'s — đừng chuyển tab…');
+  await new Promise(function(res){(function lp(){var t=(performance.now()-s0)/1000;tl.time(Math.min(t,S.dur));show(Math.min(t,S.dur));if(t<S.dur+.3)requestAnimationFrame(lp);else res();})();});
+  rec.stop();await done;ds.getTracks().forEach(function(t){t.stop()});
+  var ext=/mp4/.test(mime)?'mp4':'webm';dl('motion_'+S.H+'p_'+Date.now()+'.'+ext,new Blob(chunks,{type:mime.split(';')[0]}));
+  st('✔ Đã xuất video '+S.H+'p .'+ext+(S.voice&&!S.voice.buf?'\n⚠ Không ghép được giọng đọc (máy chủ giọng chặn tải trực tiếp) — bấm ⬇ Giọng đọc để ghép tay.':'')+(ext==='webm'?'\n(Chrome bản này chưa hỗ trợ MP4 — đã xuất WebM)':''));
+ }catch(e){st('❌ Không quay được: '+e.message);}finally{nodes.forEach(function(n){try{n.stop()}catch(e){}});nodes=[];if(ctx)ctx.close();busy(false);}};
+function dl(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob instanceof Blob?blob:new Blob([blob]));a.download=name;a.click();}
+$('mo-dl').onclick=function(){if(S.html)dl('motion.html',new Blob([S.html],{type:'text/html'}));};
+$('mo-va').onclick=function(){if(!S.voice){st('Chưa có giọng đọc.');return;}if(S.voice.buf)dl(S.voice.name||'giong_doc.mp3',new Blob([S.voice.buf],{type:'audio/mpeg'}));else window.open(S.voice.url,'_blank');};
+$('mo-hf').onclick=function(){if(!S.html)return;var h=S.html;
+ if(S.voice&&/^https/.test(S.voice.url))h=h.replace(/<\/body>/i,'<audio id="voice" data-start="0.5" data-track-index="1" src="'+S.voice.url+'"></audio>\n</body>');
+ dl('index.html',new Blob([h],{type:'text/html'}));
+ dl('README_HYPERFRAMES.txt',new Blob(['Gói video '+S.W+'x'+S.H+', '+S.dur.toFixed(1)+'s.\nRender: npx hyperframes render index.html -o video.mp4\n'],{type:'text/plain'}));};
+size();vmUI();
+/* ---------- MẬT KHẨU (mặc định minhtriet2026; ghi nhớ bằng localStorage) ---------- */
+(function(){var PK='ideco_motion_pw_ok_v1',SALT='ideco-motion|';
+ function h(t){t=SALT+t;if(window.crypto&&crypto.subtle)return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')});
+  var x=5381;for(var i=0;i<t.length;i++)x=((x<<5)+x+t.charCodeAt(i))|0;return Promise.resolve('d'+x);}
+ var gate=$('mo-gate'),ok=h('minhtriet2026');
+ function unlock(){gate.style.display='none';fit();}
+ var saved=null;try{saved=localStorage.getItem(PK)}catch(e){}
+ try{if(sessionStorage.getItem(PK)==='1')unlock();}catch(e){}
+ ok.then(function(v){if(saved===v)unlock();});
+ $('mo-eye').onclick=function(){var i=$('mo-gp');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁':'🙈';i.focus();};
+ $('mo-gf').onsubmit=function(e){e.preventDefault();Promise.all([h($('mo-gp').value),ok]).then(function(a){
+  if(a[0]!==a[1]){$('mo-ge').textContent='Sai mật khẩu, vui lòng thử lại.';$('mo-gp').select();return;}
+  try{sessionStorage.setItem(PK,'1');if($('mo-rem').checked)localStorage.setItem(PK,a[0]);else localStorage.removeItem(PK);}catch(x){}
+  $('mo-gp').value='';$('mo-ge').textContent='';unlock();});};
+ var o=window.IDECO_MOTION_OPEN;setTimeout(function(){if(gate.style.display!=='none')try{$('mo-gp').focus()}catch(e){}},400);})();
+/* ---------- CREDIT KIE: đo trước/sau mỗi lần tạo/sửa → credit × đơn giá = tiền ---------- */
+var LOGK='ideco_motion_credit_log_v1',RATEK='ideco_motion_credit_rate_v1';
+function lsg(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
+function lss(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+$('mo-rate').value=lsg(RATEK,130);$('mo-rate').oninput=function(){lss(RATEK,rate());renderLog();};
+function rate(){return parseFloat(String($('mo-rate').value).replace(',','.'))||0;}
+function vnd(n){return Math.round(n).toLocaleString('vi-VN')+' đ';}
+function fmt(n){return (Math.round(n*100)/100).toLocaleString('vi-VN');}
+function credit(){return fetch('https://api.kie.ai/api/v1/chat/credit',{headers:{Authorization:'Bearer '+KEY},cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var b=Number(j&&j.data);if(!isFinite(b))throw new Error(j&&j.msg||'không đọc được');$('mo-bal').value=fmt(b);return b;});}
+function refresh(){return credit().catch(function(e){$('mo-bal').value='lỗi';return null;});}
+$('mo-cr').onclick=refresh;
+function renderLog(){var L=lsg(LOGK,[]),r=rate(),tot=0;$('mo-log').innerHTML=L.slice(0,30).map(function(x){var c=x.c*r;tot+=c;return '• '+x.t+' · '+x.k+' · <b>'+fmt(x.c)+' credit</b> ≈ '+vnd(c);}).join('<br>')+(L.length?'<br><b>Tổng '+L.length+' lần: '+fmt(L.reduce(function(a,x){return a+x.c},0))+' credit ≈ '+vnd(L.reduce(function(a,x){return a+x.c},0)*r)+'</b> · <a href="#" id="mo-clr" style="color:#7dd3fc">xoá</a>':'');
+ var c=$('mo-clr');if(c)c.onclick=function(e){e.preventDefault();lss(LOGK,[]);renderLog();};}
+async function track(kind,fn){var b0=await refresh();try{return await fn();}finally{
+ if(b0!=null){await sleep(4000);var b1=await refresh();if(b1!=null){var used=Math.max(0,b0-b1),L=lsg(LOGK,[]);
+  L.unshift({t:new Date().toLocaleString('vi-VN',{hour12:false}).replace(/:\d\d(?=\s|$)/,''),k:kind,c:used});lss(LOGK,L.slice(0,200));
+  $('mo-cost').innerHTML='Lần gần nhất ('+kind+'): <b>'+fmt(used)+' credit × '+fmt(rate())+' đ = '+vnd(used*rate())+'</b>';renderLog();}}}}
+window.__moTrack=track;renderLog();refresh();
+window.IDECO_MOTION_OPEN=function(){raise($('mo'));fit();};
+/* Mở trực tiếp file này (không nằm trong Chatbot Triết) → tự bật Motion Studio toàn màn hình */
+setTimeout(function(){if(!document.querySelector('script[id^="triet-widget-source"],#triet-src,#triet-widget-host')){document.body.style.margin='0';document.body.style.background='#070d1c';$('mo-x').style.display='none';window.IDECO_MOTION_OPEN();}},300);
+})();
+</script>
+<!-- ===== HẾT IDECO MOTION STUDIO ===== -->
