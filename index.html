@@ -32,9 +32,13 @@
 #mo-gate .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:#9fb3d9;font-size:18px;cursor:pointer;padding:6px}
 #mo-gate .err{color:#ff8a8a;font-size:13px;min-height:18px;margin-top:8px}
 #mr{position:absolute;inset:0;z-index:7;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
+#mo-pmod{position:absolute;inset:0;z-index:7;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}#mo-pmod.hide{display:none}#mo-pmod .mrbox{width:100%;max-height:100%;overflow:auto;background:#0b1530;border:1px solid #2a3c66;border-radius:16px}#mo-pmod .mrhd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #1e2b4a}#mo-pmod .mrbd{padding:12px 16px 16px}
+#mo .pbar{background:#0b1530;border:1px solid #1e2b4a;border-radius:12px;padding:8px 10px;margin:6px 0 4px}#mo .pbar .ctl button{flex:1 1 auto;padding:8px 8px;margin:0}
+#mo-plist .pit{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #2a3c66;border-radius:10px;background:#0c1630;margin-bottom:6px}#mo-plist .nm{flex:1;cursor:pointer;font-size:14px}#mo-plist .nm small{display:block;color:#9fb3d9;font-size:12px}#mo-plist button{background:none;border:0;color:#fca5a5;font-size:18px;cursor:pointer}
 #mr .mrbox{width:100%;max-width:720px;max-height:100%;overflow:auto;background:#0b1530;border:1px solid #2a3c66;border-radius:16px;box-shadow:0 20px 60px #000}
 #mr .mrhd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #1e2b4a;position:sticky;top:0;background:#0b1530;z-index:2}
 #mr .mrbd{padding:12px 16px 16px}#mr .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}#mr .chips label{display:inline-flex;align-items:center;gap:5px;margin:0;padding:6px 10px;border:1px solid #2a3c66;border-radius:999px;background:#0c1630;color:#dbe7ff;font-size:13px;cursor:pointer}#mr .chips input{margin:0}#mr .chips label:has(input:checked){background:#1e3a8a;border-color:#60a5fa}#mr .row label.ck{flex:0 0 auto;margin-right:16px}
+#mr-list{display:flex;flex-direction:column;gap:6px;margin-top:6px;max-height:220px;overflow:auto}#mr-list .it{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #2a3c66;border-radius:10px;background:#0c1630;cursor:pointer}#mr-list .it.on{border-color:#22d3ee;background:#0e2a44}#mr-list .it .nm{flex:1;min-width:0;font-size:13px}#mr-list .it .nm small{display:block;color:#9fb3d9}#mr-list .it button{background:none;border:0;color:#fca5a5;font-size:18px;cursor:pointer;padding:4px}
 #mr-wv{position:relative;height:110px;background:#050b1a;border:1px solid #2a3c66;border-radius:10px;overflow:hidden;touch-action:none;user-select:none}
 #mr-cv{width:100%;height:100%;display:block}
 #mr-sel{position:absolute;top:0;bottom:0;background:#22d3ee33;border:2px solid #22d3ee;box-sizing:border-box;cursor:grab;border-radius:6px}
@@ -62,33 +66,40 @@
 }#mo .hide{display:none!important}
 </style>
 <div id="mo" popover="manual"><button class="x" id="mo-x" title="Đóng">✕</button>
-<div id="mr" class="hide"><div class="mrbox"><div class="mrhd"><b>🎼 Phòng nhạc AI · Suno V6 Mini</b><button type="button" class="x" id="mr-x" style="position:static">✕</button></div>
+<div id="mr" class="hide"><div class="mrbox"><div class="mrhd"><b>🎼 Phòng nhạc AI · Suno <span id="mr-mname">V6</span></b><button type="button" class="x" id="mr-x" style="position:static">✕</button></div>
 <div class="mrbd">
 <div class="row"><label class="ck"><input type="radio" name="mr-k" value="vocal" checked> Có lời (bài hát)</label><label class="ck"><input type="radio" name="mr-k" value="inst"> Không lời</label></div>
 <div class="row"><div id="mr-vw"><label>Giọng ca sĩ</label><select id="mr-vg"><option value="female|female vocals">Nữ</option><option value="male|male vocals">Nam</option><option value="duet|male and female duet vocals">Song ca nam – nữ</option><option value="choir|group choir vocals">Hợp xướng / nhóm</option></select></div>
 <div id="mr-vtw"><label>Chất giọng</label><select id="mr-vt"><option value="trong sáng|bright clear voice">Trong sáng, cao</option><option value="ấm áp|warm smooth voice">Ấm áp, mượt</option><option value="trầm|deep low voice">Trầm, dày</option><option value="khàn cá tính|raspy powerful voice">Khàn, nội lực</option><option value="ngọt ngào|sweet soft breathy voice">Ngọt ngào, nhẹ</option><option value="trẻ trung|youthful energetic voice">Trẻ trung, năng lượng</option></select></div></div>
 <div class="row"><div id="mr-lgw"><label>Ngôn ngữ lời</label><select id="mr-lg"><option value="vi|Vietnamese|tiếng Việt">Tiếng Việt</option><option value="en-vi|Vietnamese and English bilingual|song ngữ Việt – Anh">Song ngữ Việt – Anh</option><option value="fr-vi|Vietnamese and French bilingual|song ngữ Việt – Pháp">Song ngữ Việt – Pháp</option><option value="ko-vi|Vietnamese and Korean bilingual|song ngữ Việt – Hàn">Song ngữ Việt – Hàn</option></select></div>
 <div><label>Thời lượng bài</label><select id="mr-du"><option value="30|6–8">≈ 30 giây</option><option value="60|10–12" selected>≈ 1 phút</option><option value="120|16–20">≈ 2 phút</option><option value="180|24–28">≈ 3 phút</option></select></div></div>
+<div class="row"><div><label>Điệu nhạc</label><select id="mr-rh"><option value="">Không chọn (theo dòng nhạc)</option><option value="Vietnamese bolero rhythm, slow 4/4 bolero guitar">Bolero</option><option value="cha cha cha rhythm, latin dance">Cha cha cha</option><option value="rumba rhythm, romantic latin">Rumba</option><option value="slow rock / slow ballad 6/8">Slow</option><option value="tango rhythm, dramatic">Tango</option><option value="waltz 3/4 rhythm">Valse (Waltz)</option><option value="bossa nova rhythm, jazzy">Bossa nova</option><option value="samba rhythm, festive">Samba</option><option value="disco groove, four on the floor">Disco</option><option value="twist rhythm, retro 60s">Twist</option><option value="paso doble rhythm">Paso doble</option><option value="jive rhythm, swing">Jive</option><option value="reggae rhythm, offbeat">Reggae</option><option value="Vietnamese folk (dân ca) rhythm">Dân ca</option></select></div>
+<div><label>Phong cách (style)</label><select id="mr-sy"><option value="">Không chọn</option><option value="luxurious, elegant, premium">Sang trọng, đẳng cấp</option><option value="joyful, cheerful, bright">Vui tươi, rạng rỡ</option><option value="romantic, tender">Lãng mạn, dịu dàng</option><option value="epic, heroic, powerful">Hào hùng, mạnh mẽ</option><option value="relaxing, calm, peaceful">Thư giãn, bình yên</option><option value="nostalgic, retro, vintage">Hoài niệm, xưa</option><option value="youthful, trendy, fresh">Trẻ trung, thời thượng</option><option value="energetic, party, hype">Sôi động, quẩy</option><option value="inspiring, motivational, hopeful">Truyền cảm hứng</option><option value="warm, family, heartfelt">Ấm áp, gia đình</option><option value="festive, Tet holiday, celebration">Lễ Tết, ăn mừng</option><option value="professional, corporate, trustworthy">Chuyên nghiệp, tin cậy</option></select></div></div>
 <label>Phối khí / dòng nhạc</label><select id="mr-ar"><option value="corporate pop, uplifting">Corporate pop – truyền cảm hứng</option><option value="V-pop, catchy modern">V-pop hiện đại, bắt tai</option><option value="ballad, emotional">Ballad sâu lắng</option><option value="EDM, energetic drop">EDM sôi động</option><option value="lo-fi chill">Lo-fi thư giãn</option><option value="acoustic, unplugged">Acoustic mộc mạc</option><option value="cinematic orchestral, epic">Giao hưởng điện ảnh</option><option value="pop rock, driving drums">Pop rock mạnh mẽ</option><option value="R&amp;B, smooth groove">R&amp;B nhẹ nhàng</option><option value="Vietnamese traditional fusion, modern">Dân tộc kết hợp hiện đại</option><option value="K-pop, bright dance">K-pop tươi sáng</option><option value="French chanson, elegant">Chanson Pháp thanh lịch</option></select>
 <label>Nhạc cụ (chọn nhiều)</label><div class="chips" id="mr-in"><label><input type="checkbox" value="piano" checked> Piano</label><label><input type="checkbox" value="acoustic guitar"> Guitar mộc</label><label><input type="checkbox" value="electric guitar"> Guitar điện</label><label><input type="checkbox" value="strings" checked> Dàn dây</label><label><input type="checkbox" value="drums" checked> Trống</label><label><input type="checkbox" value="bass"> Bass</label><label><input type="checkbox" value="synthesizer"> Synth</label><label><input type="checkbox" value="saxophone"> Saxophone</label><label><input type="checkbox" value="violin"> Violin</label><label><input type="checkbox" value="flute"> Sáo</label><label><input type="checkbox" value="Vietnamese bamboo flute"> Sáo trúc</label><label><input type="checkbox" value="Vietnamese dan tranh zither"> Đàn tranh</label><label><input type="checkbox" value="brass section"> Kèn đồng</label><label><input type="checkbox" value="808 bass, trap beats"> 808 / Trap</label></div>
 <div id="mr-lw"><label>Yêu cầu tạo lời bài hát (prompt)</label><textarea id="mr-req" style="min-height:56px" placeholder="VD: bài hát vui tươi về kem chống nắng UVS bảo vệ làn da Việt, có câu điệp khúc nhắc tên UVS"></textarea>
 <button class="b g full" id="mr-wl" type="button">✍️ AI viết lời</button>
 <label>Lời bài hát (sửa trực tiếp được)</label><textarea id="mr-ly" style="min-height:120px" placeholder="[Verse]&#10;...&#10;[Chorus]&#10;..."></textarea></div>
 <label>Thể loại / cảm xúc thêm (tuỳ chọn)</label><input id="mr-st" type="text" placeholder="VD: vui tươi, sang trọng, tempo nhanh 120 BPM">
-<label>Tên bài</label><input id="mr-ti" type="text" placeholder="IDECO Motion">
+<div class="row"><div style="flex:2"><label>Tên bài</label><input id="mr-ti" type="text" placeholder="IDECO Motion"></div>
+<div><label>Model nhạc (mỗi lần tạo ra 2 bài)</label><select id="mr-model"><option value="V6" selected>Suno V6 (chất lượng cao nhất)</option><option value="V6_WILD">Suno V6 Wild (sáng tạo, phá cách)</option><option value="V6_MINI">Suno V6 Mini</option></select></div></div>
 <button class="b full" id="mr-gen" type="button">🎵 Tạo nhạc</button>
-<div id="mr-res" class="hide"><label>Chọn bản nhạc (Suno tạo nhiều phiên bản)</label><select id="mr-ver"></select>
+<div class="info" id="mr-cost" style="margin-top:6px"></div><div id="mr-res" class="hide"><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><label style="margin:0">🎶 Bài hát đã tạo (bấm để chọn)</label><button class="b g" id="mr-re" type="button" style="margin:0;padding:6px 10px">🔁 Tạo lại</button></div><div id="mr-list"></div>
 <audio id="mr-au" controls style="width:100%;margin-top:6px"></audio>
-<label>Chọn đoạn nhạc chèn vào video — kéo 2 mép khung xanh để đổi độ dài, kéo giữa khung để dời</label>
+<label>Chọn đoạn nhạc (block) chèn vào video — kéo 2 mép khung xanh để đổi độ dài, kéo giữa khung để dời; nhấp đúp vào block để nghe</label>
 <div id="mr-wv"><canvas id="mr-cv"></canvas><div id="mr-sel"><span class="hd mrl"></span><span class="hd mrr"></span></div><div id="mr-ph"></div></div>
 <div class="info" id="mr-info"></div>
-<div class="ctl" style="margin-top:6px"><button class="b g" id="mr-fit" type="button">↔ Khớp độ dài video</button><button class="b g" id="mr-ps" type="button">▶ Nghe đoạn chọn</button><button class="b" id="mr-ins" type="button">⤵ Chèn vào video</button></div></div>
+<div class="ctl" style="margin-top:6px"><button class="b g" id="mr-fit" type="button">↔ Khớp độ dài video</button><button class="b" id="mr-ps" type="button" style="background:#0891b2">▶ Nghe trong block</button><label class="ck" style="margin:0 6px"><input type="checkbox" id="mr-loop"> 🔁 Lặp</label><label class="ck" style="margin:0 6px"><input type="checkbox" id="mr-edge" checked> 🎧 Nghe mép khi kéo</label><button class="b" id="mr-ins" type="button">⤵ Chèn vào video</button></div></div>
 <div class="st" id="mr-stt"></div></div></div></div>
+<div id="mo-pmod" class="hide"><div class="mrbox" style="max-width:520px"><div class="mrhd"><b>📂 Dự án đã lưu trên máy này</b><button type="button" class="x" id="mo-pmx" style="position:static">✕</button></div><div class="mrbd"><div id="mo-plist"></div><div class="info" style="margin-top:8px">"⏱ Bản nháp tự động" được lưu mỗi khi tạo/sửa video hoặc chèn nhạc. Dự án lưu trong trình duyệt của máy này; muốn chuyển máy khác hãy dùng ⬇ Tải file.</div></div></div></div>
 <div id="mo-gate"><form id="mo-gf" autocomplete="on"><h3 style="margin:0 0 4px">🔐 Motion Studio</h3><div class="info" style="margin-bottom:12px">Nhập mật khẩu để sử dụng</div>
 <div class="pw"><input id="mo-gp" type="password" placeholder="Mật khẩu" autocomplete="current-password"><button type="button" class="eye" id="mo-eye" title="Hiện / ẩn mật khẩu">👁</button></div>
 <label class="ck" style="justify-content:center;margin-top:10px"><input type="checkbox" id="mo-rem" checked> Ghi nhớ trên máy này</label>
 <button class="b full" type="submit">Vào ứng dụng</button><div class="err" id="mo-ge"></div></form></div><div class="w">
-<div class="l"><h3>🎬 Motion Studio · <span id="mo-mn">MR DŨNG - Video cao cấp</span></h3>
+<div class="l"><h3>🎬 Motion Studio · <span id="mo-mn">MR DŨNG - Video cao cấp</span></h3><div class="pbar"><div class="row" style="align-items:flex-end"><div style="flex:2"><label>📁 Tên dự án</label><input id="mo-pj" type="text" placeholder="VD: Video UVS tháng 12"></div></div>
+<div class="ctl" style="margin-top:6px"><button class="b" id="mo-psave" type="button">💾 Lưu</button><button class="b g" id="mo-popen" type="button">📂 Mở</button><button class="b g" id="mo-pexp" type="button">⬇ Tải file</button><button class="b g" id="mo-pimp" type="button">⬆ Mở file</button><button class="b g" id="mo-pnew" type="button">＋ Mới</button><input id="mo-pfile" type="file" accept=".mdproj,application/json" class="hide"></div>
+<div class="info" id="mo-plast" style="margin-top:4px"></div></div>
+
 <div class="row"><div><label>Model AI</label><select id="mo-m"><option value="carbon">MR DŨNG - Video cao cấp</option><option value="neon">MR DŨNG - Video chuẩn</option></select></div>
 <div><label>Bộ chuyển động</label><select id="mo-lib"><option value="auto">🤖 Tự động – AI chọn &amp; kết hợp</option><option value="gsap">GSAP – chuyển động mượt chuyên nghiệp</option><option value="pixi">PixiJS – hiệu ứng ánh sáng, hạt (WebGL nhanh)</option><option value="three">3D three.js – dựng ảnh thành 3D</option></select></div></div>
 <label>Mô tả video motion</label><textarea id="mo-p" placeholder="VD: Video giới thiệu kem chống nắng UVS: tiêu đề bay vào, 3 ưu điểm hiện lần lượt, logo và hotline ở cuối, tông xanh dương sang trọng"></textarea>
@@ -116,8 +127,8 @@
 <div id="mo-mai" class="hide"><label>Thể loại / cảm xúc nhạc</label><input id="mo-ms" type="text" placeholder="VD: corporate pop sôi động, piano + strings sang trọng, EDM trẻ trung">
 <div id="mo-mlw" class="hide"><label>Lời bài hát (để trống: AI tự viết lời tiếng Việt theo mô tả video)</label><textarea id="mo-ml" style="min-height:70px"></textarea>
 <label class="ck"><input type="checkbox" id="mo-mduck" checked> Nhỏ nhạc khi có giọng thuyết minh</label></div>
-<select id="mo-mv6" class="hide"><option value="V6_MINI">V6_MINI</option></select>
-<button class="b full" id="mo-mroom" type="button" style="background:linear-gradient(90deg,#7c3aed,#ec4899)">🎼 Mở Phòng nhạc AI (viết lời · tạo · cắt đoạn · chèn)</button><div class="info" id="mo-mnote" style="margin-top:4px"></div><button class="b g full" id="mo-mgen" type="button">🎵 Tạo nhanh cả bài (không cắt)</button><audio id="mo-mplay" controls class="hide" style="width:100%;margin-top:6px"></audio></div>
+<select id="mo-mv6" class="hide"><option value="V6">V6</option></select>
+<button class="b full" id="mo-mroom" type="button" style="background:linear-gradient(90deg,#7c3aed,#ec4899)">🎼 Mở Phòng nhạc AI (viết lời · tạo · cắt đoạn · chèn)</button><div style="display:flex;gap:8px;align-items:center;margin-top:4px"><div class="info" id="mo-mnote" style="flex:1"></div><button class="b g" id="mo-mdel" type="button" style="margin:0;padding:6px 10px;color:#fca5a5">🗑 Xoá nhạc đã chèn</button></div><button class="b g full" id="mo-mgen" type="button">🎵 Tạo nhanh cả bài (không cắt)</button><audio id="mo-mplay" controls class="hide" style="width:100%;margin-top:6px"></audio></div>
 <div class="row"><div><label>Âm lượng nhạc nền: <b id="mo-mvv">25%</b></label><input id="mo-mv" type="range" min="0" max="100" value="25"></div></div>
 <button class="b full" id="mo-go" type="button">✨ Tạo video motion</button>
 <h4>✏️ Sửa video</h4><textarea id="mo-e" style="min-height:56px" placeholder="VD: đổi nền đỏ cam, chữ to hơn, chuyển cảnh nhanh hơn"></textarea>
@@ -317,7 +328,7 @@ var PRE='<script>(function(g){HTMLCanvasElement.prototype.getContext=function(t,
 function load(h,D){S.html=h;var f=$('mo-if');f.srcdoc=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,function(m){return m+PRE}):PRE+h;f.onload=function(){var n=0;(function w(){var tl=tlx();if(!tl&&n++<40)return setTimeout(w,200);
  if(!tl){st('⚠ Video chưa chạy được (thiếu timeline). Bấm Sửa với yêu cầu: "sửa lỗi để video chạy được".');return;}
  S.dur=Math.max(D||0,tl.duration()||0)||S.dur;tl.progress(0).pause();show(0);
- var cb=(S.html.match(/<!--\s*Kết hợp:\s*([\s\S]*?)-->/i)||[])[1];st('✔ Xong — '+S.dur.toFixed(1)+'s · '+S.W+'×'+S.H+(S.voice?' · có giọng đọc':'')+'. Bấm ▶ để xem, ⬇ để xuất MP4.'+(cb?'\n🤖 Đã kết hợp: '+cb.trim().slice(0,300):''));})();};fit();}
+ try{window.__moAutosave&&__moAutosave();}catch(e){}var cb=(S.html.match(/<!--\s*Kết hợp:\s*([\s\S]*?)-->/i)||[])[1];st('✔ Xong — '+S.dur.toFixed(1)+'s · '+S.W+'×'+S.H+(S.voice?' · có giọng đọc':'')+'. Bấm ▶ để xem, ⬇ để xuất MP4.'+(cb?'\n🤖 Đã kết hợp: '+cb.trim().slice(0,300):''));})();};fit();}
 function tlx(){try{return $('mo-if').contentWindow.__tl;}catch(e){return null;}}
 /* ---------- phát kèm âm thanh ---------- */
 var playing=false,t0=0,ac=null,nodes=[],fallbackAudio=null;
@@ -390,18 +401,19 @@ function kind(){var r=document.querySelector('input[name="mr-k"]:checked');retur
 function mrUI(){var v=kind()!=='vocal';$('mr-lw').classList.toggle('hide',v);['mr-vw','mr-vtw','mr-lgw'].forEach(function(i){$(i).classList.toggle('hide',v);});}
 function mrOpt(id){return $(id).value.split('|');}
 function mrInstr(){return Array.from(document.querySelectorAll('#mr-in input:checked')).map(function(x){return x.value});}
-function mrStyle(vocal){var a=[$('mr-ar').value],ins=mrInstr();if(ins.length)a.push(ins.join(', '));
+function mrStyle(vocal){var a=[$('mr-ar').value];if($('mr-rh').value)a.unshift($('mr-rh').value);if($('mr-sy').value)a.push($('mr-sy').value);var ins=mrInstr();if(ins.length)a.push(ins.join(', '));
  if(vocal){a.push(mrOpt('#mr-vg'.slice(1))[1],mrOpt('mr-vt')[1],mrOpt('mr-lg')[1]+' lyrics');}else a.push('instrumental, no vocals');
  var ex=$('mr-st').value.trim();if(ex)a.push(ex);a.push('about '+mrOpt('mr-du')[0]+' seconds long');return a.join(', ');}
 document.querySelectorAll('input[name="mr-k"]').forEach(function(r){r.onchange=mrUI;});
 $('mo-mroom').onclick=function(){var v=$('mo-mm').value;if(v==='ai-inst'){document.querySelector('input[name="mr-k"][value="inst"]').checked=true;}else if(v==='ai-vocal'){document.querySelector('input[name="mr-k"][value="vocal"]').checked=true;}
  if(!$('mr-req').value&&$('mo-p').value)$('mr-req').value='Bài hát cho video: '+$('mo-p').value;if(!$('mr-st').value&&$('mo-ms').value)$('mr-st').value=$('mo-ms').value;mrUI();$('mr').classList.remove('hide');mrDraw();};
+$('mr-model').onchange=function(){$('mr-mname').textContent=this.selectedOptions[0].text.replace(/^Suno |\s*\(.*$/g,'');};
 $('mr-x').onclick=function(){mrStop();$('mr').classList.add('hide');};
 $('mr-wl').onclick=async function(){var q=$('mr-req').value.trim()||('Bài hát cho video: '+($('mo-p').value||'giới thiệu công ty IDECO'));this.disabled=true;mst('⏳ '+M().name+' đang viết lời…');
  try{var lg=mrOpt('mr-lg'),du=mrOpt('mr-du'),vg=$('mr-vg').selectedOptions[0].text;
   var lang=lg[0]==='vi'?'Toàn bộ bằng tiếng Việt.':'Bài SONG NGỮ ('+lg[2]+'): xen kẽ hợp lý giữa tiếng Việt và '+({'en-vi':'tiếng Anh','fr-vi':'tiếng Pháp','ko-vi':'tiếng Hàn (chữ Hangul)'})[lg[0]]+' — ví dụ đoạn [Verse] tiếng Việt, [Chorus] có câu ngoại ngữ dễ nhớ; ngoại ngữ viết đúng chính tả, tự nhiên như người bản xứ.';
   var duet=/Song ca/.test(vg)?' Đây là bài SONG CA: ghi rõ [Nam] / [Nữ] / [Cả hai] trước từng câu hoặc đoạn.':'';
-  var t=await call([{role:'user',content:'Viết lời bài hát theo yêu cầu dưới đây. '+lang+duet+' Thời lượng bài khoảng '+du[0]+' giây nên viết khoảng '+du[1]+' dòng lời. Có cấu trúc [Verse] [Chorus] (có thể thêm [Intro] [Bridge] [Outro]), câu ngắn, có vần, dễ hát, hợp dòng nhạc '+$('mr-ar').selectedOptions[0].text+', giọng '+vg+'. Chỉ trả lời bài hát, không giải thích.\nYêu cầu: '+q}],'low');
+  var t=await call([{role:'user',content:'Viết lời bài hát theo yêu cầu dưới đây. '+lang+duet+' Thời lượng bài khoảng '+du[0]+' giây nên viết khoảng '+du[1]+' dòng lời. Có cấu trúc [Verse] [Chorus] (có thể thêm [Intro] [Bridge] [Outro]), câu ngắn, có vần, dễ hát, hợp dòng nhạc '+$('mr-ar').selectedOptions[0].text+($('mr-rh').value?', điệu '+$('mr-rh').selectedOptions[0].text:'')+($('mr-sy').value?', phong cách '+$('mr-sy').selectedOptions[0].text:'')+', giọng '+vg+'. Chỉ trả lời bài hát, không giải thích.\nYêu cầu: '+q}],'low');
   $('mr-ly').value=t.replace(/```\w*|```/g,'').trim();mst('✔ Đã viết lời — bạn sửa trực tiếp trong khung rồi bấm Tạo nhạc.');}catch(e){mst('❌ '+e.message);}this.disabled=false;};
 function allAudioUrls(o){var out=[];(function w(x){if(x==null)return;if(typeof x==='string'){if(/^https?:\/\/\S+\.(mp3|wav|m4a|aac|ogg)(\?|$)/i.test(x)&&out.indexOf(x)<0)out.push(x);return;}
  if(Array.isArray(x)){x.forEach(w);return;}if(typeof x==='object'){if(typeof x.audioUrl==='string'&&out.indexOf(x.audioUrl)<0)out.push(x.audioUrl);if(typeof x.audio_url==='string'&&out.indexOf(x.audio_url)<0)out.push(x.audio_url);Object.keys(x).forEach(function(k){w(x[k])});}})(o);return out;}
@@ -411,21 +423,32 @@ async function sunoCreate(input,onTick){var c=await fetch('https://api.kie.ai/ap
   var d=(await r.json().catch(function(){return{}})).data||{},s=String(d.state||'').toLowerCase();if(s==='fail')throw new Error('Tạo nhạc lỗi: '+(d.failMsg||d.failCode||''));
   if(s==='success'){var o={};try{o=JSON.parse(d.resultJson||'{}')}catch(e){o=d.resultJson}var u=allAudioUrls(o);if(!u.length)u=allAudioUrls(d);if(!u.length)throw new Error('Không tìm thấy file nhạc trong kết quả');return u;}
   if(onTick)onTick(n*3);}throw new Error('Tạo nhạc quá thời gian');}
-$('mr-gen').onclick=function(){return __moTrack('Phòng nhạc AI',async function(){var vocal=kind()==='vocal',ly=$('mr-ly').value.trim();
- if(vocal&&!ly){mst('Viết lời trước (bấm ✍️ AI viết lời) hoặc chọn Không lời.');return;}
- $('mr-gen').disabled=true;try{
-  var input={custom_mode:true,instrumental:!vocal,model:'V6_MINI',title:($('mr-ti').value.trim()||'IDECO Motion').slice(0,80),style:mrStyle(vocal).slice(0,1000),negative_tags:vocal?'':'vocals, singing, voice'};
-  if(vocal)input.prompt=ly;
-  var urls=await sunoCreate(input,function(s){mst('⏳ Suno V6 Mini đang sáng tác'+(vocal?' bài hát':' nhạc không lời')+'… '+s+'s');});
-  mst('⏳ Đang tải nhạc về…');MR.urls=urls;MR.bufs=[];
-  for(var i=0;i<urls.length;i++){try{var rr=await fetch(urls[i]);MR.bufs[i]=rr.ok?await rr.arrayBuffer():null;}catch(e){MR.bufs[i]=null;}}
-  $('mr-ver').innerHTML=urls.map(function(u,i){return '<option value="'+i+'">Bản '+(i+1)+(MR.bufs[i]?'':' (không tải được)')+'</option>'}).join('');
-  $('mr-res').classList.remove('hide');await mrPick(0);mst('✔ Đã tạo '+urls.length+' bản. Nghe thử, kéo khung xanh chọn đoạn rồi bấm ⤵ Chèn vào video.');
- }catch(e){mst('❌ '+e.message);}$('mr-gen').disabled=false;});};
-$('mr-ver').onchange=function(){mrPick(+this.value);};
-async function mrPick(i){mrStop();$('mr-au').src=MR.urls[i];MR.ab=null;MR.cur=i;
- if(!MR.bufs[i]){mst('⚠ Bản này không tải trực tiếp được để cắt. Mở link, tải về rồi dùng "file nhạc của tôi": '+MR.urls[i]);mrDraw();return;}
- var oc=new OfflineAudioContext(2,44100,44100);MR.ab=await oc.decodeAudioData(MR.bufs[i].slice(0));
+MR.songs=[];MR.gens=0;MR.last=null;
+function mrInput(){var vocal=kind()==='vocal',ly=$('mr-ly').value.trim();if(vocal&&!ly)throw new Error('Viết lời trước (bấm ✍️ AI viết lời) hoặc chọn Không lời.');
+ var input={custom_mode:true,instrumental:!vocal,model:$('mr-model').value,title:($('mr-ti').value.trim()||'IDECO Motion').slice(0,80),style:mrStyle(vocal).slice(0,1000),negative_tags:vocal?'':'vocals, singing, voice'};if(vocal)input.prompt=ly;
+ var desc=[$('mr-rh').value?$('mr-rh').selectedOptions[0].text:'',$('mr-ar').selectedOptions[0].text,vocal?$('mr-vg').selectedOptions[0].text+' · '+$('mr-lg').selectedOptions[0].text:'Không lời'].filter(Boolean).join(' · ');
+ return {input:input,desc:desc};}
+function mrGen(spec){if(!spec)return;MR.last=spec;var gno=++MR.gens,box={c:0};
+ return __moTrack('Phòng nhạc AI · lần '+gno,async function(){$('mr-gen').disabled=$('mr-re').disabled=true;
+  try{var urls=await sunoCreate(spec.input,function(t){mst('⏳ Suno '+spec.input.model.replace('_',' ')+' đang sáng tác 2 bài (lần '+gno+')… '+t+'s');});mst('⏳ Đang tải nhạc về…');
+   var oc=new OfflineAudioContext(2,44100,44100);
+   for(var i=0;i<urls.length;i++){var it={id:Date.now()+'-'+i,gen:gno,name:spec.input.title+' · lần '+gno+' bản '+(i+1),desc:spec.desc,url:urls[i],buf:null,dur:0,box:box,n:urls.length};
+    try{var rr=await fetch(urls[i]);if(rr.ok){it.buf=await rr.arrayBuffer();it.dur=(await oc.decodeAudioData(it.buf.slice(0))).duration;}}catch(e){}MR.songs.unshift(it);}
+   $('mr-res').classList.remove('hide');mrList();await mrPick(0);mst('✔ Đã tạo '+urls.length+' bản (lần '+gno+'). Nghe thử, kéo khung xanh chọn đoạn rồi ⤵ Chèn vào video.');
+  }catch(e){mst('❌ '+e.message);}$('mr-gen').disabled=$('mr-re').disabled=false;
+ }).then(function(){try{var L=JSON.parse(localStorage.getItem('ideco_motion_credit_log_v1')||'[]')[0];if(L&&/Phòng nhạc AI · lần /.test(L.k)){box.c=L.c;var r=parseFloat(String($('mo-rate').value).replace(',','.'))||0;
+   $('mr-cost').innerHTML='💰 Lần tạo '+gno+': <b>'+(Math.round(L.c*100)/100).toLocaleString('vi-VN')+' credit × '+r.toLocaleString('vi-VN')+' đ = '+Math.round(L.c*r).toLocaleString('vi-VN')+' đ</b>';mrList();}}catch(e){}});}
+$('mr-gen').onclick=function(){var sp;try{sp=mrInput();}catch(e){mst(e.message);return;}mrGen(sp);};
+$('mr-re').onclick=function(){if(!MR.last){mst('Chưa có lần tạo nào để tạo lại.');return;}var sp;try{sp=mrInput();}catch(e){sp=MR.last;}mrGen(sp);};
+function mrList(){var r=parseFloat(String($('mo-rate').value).replace(',','.'))||0;
+ $('mr-list').innerHTML=MR.songs.map(function(x,i){var c=x.box.c?x.box.c/x.n:0;return '<div class="it'+(i===MR.cur?' on':'')+'" data-i="'+i+'"><span>'+(i===MR.cur?'🔊':'🎵')+'</span><div class="nm">'+x.name.replace(/</g,'&lt;')+'<small>'+(x.dur?x.dur.toFixed(0)+'s · ':'')+x.desc.replace(/</g,'&lt;')+(c?' · ≈ '+(Math.round(c*100)/100).toLocaleString('vi-VN')+' credit ≈ '+Math.round(c*r).toLocaleString('vi-VN')+' đ':'')+(x.buf?'':' · ⚠ không tải được')+'</small></div><button type="button" title="Xoá bài này" data-del="'+i+'">🗑</button></div>';}).join('')||'<div class="info">Chưa có bài nào.</div>';
+ $('mr-list').querySelectorAll('.it').forEach(function(el){el.onclick=function(e){var d=e.target.getAttribute('data-del');if(d!=null){e.stopPropagation();mrDel(+d);return;}mrPick(+el.getAttribute('data-i'));};});}
+function mrDel(i){var x=MR.songs[i];if(!x)return;if(!confirm('Xoá bài "'+x.name+'"?'))return;MR.songs.splice(i,1);
+ if(MR.cur===i){mrStop();MR.ab=null;MR.cur=-1;$('mr-au').removeAttribute('src');}else if(MR.cur>i)MR.cur--;
+ if(!MR.songs.length)$('mr-wv').parentNode&&mrDraw();mrList();if(MR.songs.length&&MR.cur<0)mrPick(0);else mrDraw();}
+async function mrPick(i){var x=MR.songs[i];if(!x)return;mrStop();$('mr-au').src=x.url;MR.ab=null;MR.cur=i;mrList();
+ if(!x.buf){mst('⚠ Bản này không tải trực tiếp được để cắt. Mở link, tải về rồi dùng "file nhạc của tôi": '+x.url);mrDraw();return;}
+ var oc=new OfflineAudioContext(2,44100,44100);MR.ab=await oc.decodeAudioData(x.buf.slice(0));
  var L=Math.min(MR.ab.duration,S.dur||15);MR.a=0;MR.b=L;mrDraw();}
 function mrDraw(){var cv=$('mr-cv'),wv=$('mr-wv');if(!cv||$('mr').classList.contains('hide'))return;var W=wv.clientWidth,H=wv.clientHeight,dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;var g=cv.getContext('2d');g.scale(dpr,dpr);g.clearRect(0,0,W,H);
  if(!MR.ab){$('mr-sel').style.display='none';$('mr-info').textContent='';return;}
@@ -441,22 +464,77 @@ window.addEventListener('resize',mrDraw);
   wv.setPointerCapture(e.pointerId);e.preventDefault();});
  wv.addEventListener('pointermove',function(e){if(!mode)return;var dx=sec(e.clientX-x0),T=MR.ab.duration;
   if(mode==='l')MR.a=Math.max(0,Math.min(b0-.5,a0+dx));else if(mode==='r')MR.b=Math.min(T,Math.max(a0+.5,b0+dx));else{var len=b0-a0;MR.a=Math.max(0,Math.min(T-len,a0+dx));MR.b=MR.a+len;}mrDraw();});
- ['pointerup','pointercancel'].forEach(function(n){wv.addEventListener(n,function(){mode=null;});});})();
+ ['pointerup','pointercancel'].forEach(function(n){wv.addEventListener(n,function(){var m=mode;mode=null;if(!MR.ab||!$('mr-edge').checked)return;if(m==='l')mrPlay(MR.a,Math.min(MR.b,MR.a+3),false);else if(m==='r')mrPlay(Math.max(MR.a,MR.b-3),MR.b,false);else if(m==='m')mrPlay(MR.a,Math.min(MR.b,MR.a+3),false);});});})();
 $('mr-fit').onclick=function(){if(!MR.ab)return;var L=Math.min(MR.ab.duration,S.dur||15);MR.b=Math.min(MR.ab.duration,MR.a+L);MR.a=Math.max(0,MR.b-L);mrDraw();};
-function mrStop(){if(MR.src){try{MR.src.stop()}catch(e){}MR.src=null;}if(MR.ctx){MR.ctx.close();MR.ctx=null;}cancelAnimationFrame(MR.raf);$('mr-ph').style.display='none';$('mr-ps').textContent='▶ Nghe đoạn chọn';}
-$('mr-ps').onclick=function(){if(!MR.ab)return;if(MR.src){mrStop();return;}try{$('mr-au').pause()}catch(e){}
- MR.ctx=new AudioContext();MR.src=MR.ctx.createBufferSource();MR.src.buffer=MR.ab;MR.src.connect(MR.ctx.destination);var t0=MR.ctx.currentTime;MR.src.start(0,MR.a,MR.b-MR.a);MR.src.onended=mrStop;this.textContent='■ Dừng';
- var ph=$('mr-ph'),wv=$('mr-wv');ph.style.display='block';(function lp(){if(!MR.ctx)return;var t=MR.a+(MR.ctx.currentTime-t0);ph.style.left=(t/MR.ab.duration*wv.clientWidth)+'px';MR.raf=requestAnimationFrame(lp);})();};
+function mrStop(){if(MR.src){try{MR.src.stop()}catch(e){}MR.src=null;}if(MR.ctx){MR.ctx.close();MR.ctx=null;}cancelAnimationFrame(MR.raf);$('mr-ph').style.display='none';$('mr-ps').textContent='▶ Nghe trong block';}
+function mrPlay(from,to,loop){mrStop();if(!MR.ab)return;try{$('mr-au').pause()}catch(e){}
+ MR.ctx=new AudioContext();MR.src=MR.ctx.createBufferSource();MR.src.buffer=MR.ab;MR.src.connect(MR.ctx.destination);var t0=MR.ctx.currentTime;
+ if(loop){MR.src.loop=true;MR.src.loopStart=from;MR.src.loopEnd=to;MR.src.start(0,from);}else{MR.src.start(0,from,to-from);MR.src.onended=mrStop;}
+ $('mr-ps').textContent='■ Dừng';var ph=$('mr-ph'),wv=$('mr-wv');ph.style.display='block';
+ (function lp(){if(!MR.ctx)return;var el=MR.ctx.currentTime-t0,t=loop?from+(el%(to-from)):from+el;ph.style.left=(t/MR.ab.duration*wv.clientWidth)+'px';$('mr-info').dataset.pos=t.toFixed(1);MR.raf=requestAnimationFrame(lp);})();}
+$('mr-ps').onclick=function(){if(!MR.ab)return;if(MR.src){mrStop();return;}mrPlay(MR.a,MR.b,$('mr-loop').checked);};
+$('mr-sel').addEventListener('dblclick',function(){if(MR.ab)mrPlay(MR.a,MR.b,$('mr-loop').checked);});
+/* trình phát chính cũng chỉ phát trong block */
+(function(){var au=$('mr-au');au.addEventListener('play',function(){if(!MR.ab)return;mrStop();if(au.currentTime<MR.a-.05||au.currentTime>=MR.b-.05)au.currentTime=MR.a;});
+ au.addEventListener('timeupdate',function(){if(!MR.ab)return;if(au.currentTime>=MR.b){if($('mr-loop').checked)au.currentTime=MR.a;else{au.pause();au.currentTime=MR.a;}}else if(au.currentTime<MR.a-.3)au.currentTime=MR.a;});})();
 function wavBuf(ab,a,b){var sr=ab.sampleRate,ch=Math.min(2,ab.numberOfChannels),s0=Math.floor(a*sr),n=Math.max(1,Math.floor((b-a)*sr)),fade=Math.min(Math.floor(.4*sr),Math.floor(n/4));
  var buf=new ArrayBuffer(44+n*ch*2),v=new DataView(buf);function w(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}
  w(0,'RIFF');v.setUint32(4,36+n*ch*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);v.setUint32(24,sr,true);v.setUint32(28,sr*ch*2,true);v.setUint16(32,ch*2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*ch*2,true);
  var C=[];for(var c=0;c<ch;c++)C.push(ab.getChannelData(c));var o=44;
  for(var i=0;i<n;i++){var g=i<fade?i/fade:(i>n-fade?(n-i)/fade:1);for(c=0;c<ch;c++){var x=(C[c][s0+i]||0)*g;x=Math.max(-1,Math.min(1,x));v.setInt16(o,x<0?x*32768:x*32767,true);o+=2;}}return buf;}
 $('mr-ins').onclick=function(){if(!MR.ab){mst('Chưa có đoạn nhạc để chèn.');return;}mrStop();
- S.music={buf:wavBuf(MR.ab,MR.a,MR.b),src:'ai-cut',key:'cut',url:MR.urls[MR.cur]};
+ S.music={buf:wavBuf(MR.ab,MR.a,MR.b),src:'ai-cut',key:'cut',url:(MR.songs[MR.cur]||{}).url};
  $('mo-mm').value=kind()==='vocal'?'ai-vocal':'ai-inst';mmUI();showMusic();
  $('mo-mnote').textContent='✔ Đã chèn đoạn '+MR.a.toFixed(1)+'s → '+MR.b.toFixed(1)+'s ('+(MR.b-MR.a).toFixed(1)+'s) làm nhạc nền.';
- mst('✔ Đã chèn vào video. Bấm ▶ Phát để nghe cùng video, hoặc ⬇ Xuất MP4.');setTimeout(function(){$('mr').classList.add('hide');},900);};
+try{window.__moAutosave&&__moAutosave();}catch(e){} mst('✔ Đã chèn vào video. Bấm ▶ Phát để nghe cùng video, hoặc ⬇ Xuất MP4.');setTimeout(function(){$('mr').classList.add('hide');},900);};
+/* ---------- XOÁ NHẠC ĐÃ CHÈN ---------- */
+$('mo-mdel').onclick=function(){if(!S.music){$('mo-mnote').textContent='Chưa có nhạc nào được chèn.';return;}S.music=null;var a=$('mo-mplay');a.removeAttribute('src');a.classList.add('hide');$('mo-mnote').textContent='🗑 Đã xoá nhạc nền — mở Phòng nhạc AI để chèn lại.';try{$('mo-au').value='';}catch(e){}stopAll();};
+/* ---------- DỰ ÁN: đặt tên · lưu trên máy (IndexedDB) · tải file .mdproj · mở lại ---------- */
+var PDB=null;function pdb(){return PDB||(PDB=new Promise(function(res,rej){var r=indexedDB.open('ideco_motion_projects',1);r.onupgradeneeded=function(){r.result.createObjectStore('p',{keyPath:'name'});};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)};}));}
+function ptx(mode,fn){return pdb().then(function(db){return new Promise(function(res,rej){var t=db.transaction('p',mode),q=fn(t.objectStore('p'));t.oncomplete=function(){res(q&&q.result)};t.onerror=function(){rej(t.error)};});});}
+function fields(){return Array.from(document.querySelectorAll('#mo .l input,#mo .l select,#mo .l textarea,#mr input,#mr select,#mr textarea')).filter(function(el){return el.id&&el.type!=='file'&&el.type!=='password'&&el.id!=='mo-pj'&&el.id!=='mo-bal';});}
+function snapshot(name){var f={},r={};fields().forEach(function(el){f[el.id]=(el.type==='checkbox'||el.type==='radio')?el.checked:el.value;});
+ document.querySelectorAll('#mr-in input').forEach(function(el,i){r['in'+i]=el.checked;});var k=document.querySelector('input[name="mr-k"]:checked');
+ return {name:name,saved:Date.now(),v:1,fields:f,instr:r,kind:k?k.value:'vocal',
+  S:{html:S.html,dur:S.dur,W:S.W,H:S.H,lastPrompt:S.lastPrompt,lib:S.lib,cues:S.cues,
+   imgs:S.imgs.map(function(x){return {name:x.name,data:x.data,url:x.url}}),
+   voice:S.voice?{buf:S.voice.buf||null,url:/^https?:/.test(S.voice.url||'')?S.voice.url:'',text:S.voice.text,dur:S.voice.dur,key:S.voice.key||'',name:S.voice.name||''}:null,
+   music:S.music?{buf:S.music.buf||null,src:S.music.src,key:S.music.key,url:S.music.url||''}:null},
+  songs:(MR.songs||[]).map(function(x){return {name:x.name,desc:x.desc,url:x.url,buf:x.buf,dur:x.dur,n:x.n,c:x.box&&x.box.c||0,gen:x.gen}}),note:$('mo-mnote').textContent};}
+function restore(p){stopAll();try{mrStop();}catch(e){}
+ Object.keys(p.fields||{}).forEach(function(id){var el=$(id);if(!el)return;if(el.type==='checkbox'||el.type==='radio')el.checked=!!p.fields[id];else el.value=p.fields[id];});
+ document.querySelectorAll('#mr-in input').forEach(function(el,i){if(p.instr&&('in'+i) in p.instr)el.checked=p.instr['in'+i];});
+ var k=document.querySelector('input[name="mr-k"][value="'+(p.kind||'vocal')+'"]');if(k)k.checked=true;
+ var s=p.S||{};S.html=s.html||'';S.dur=s.dur||15;S.lastPrompt=s.lastPrompt||'';S.lib=s.lib;S.cues=s.cues||[];S.imgs=(s.imgs||[]).slice();
+ S.voice=s.voice?{buf:s.voice.buf,url:s.voice.url||(s.voice.buf?URL.createObjectURL(new Blob([s.voice.buf])):''),blob:s.voice.buf?URL.createObjectURL(new Blob([s.voice.buf])):'',text:s.voice.text,dur:s.voice.dur,key:s.voice.key,name:s.voice.name}:null;
+ S.music=s.music?{buf:s.music.buf,src:s.music.src,key:s.music.key,url:s.music.url}:null;
+ MR.songs=(p.songs||[]).map(function(x){return {name:x.name,desc:x.desc,url:x.url,buf:x.buf,dur:x.dur,n:x.n||1,gen:x.gen,box:{c:x.c||0}}});MR.cur=-1;MR.ab=null;MR.gens=MR.songs.reduce(function(a,x){return Math.max(a,x.gen||0)},0);
+ $('mo-pj').value=p.name||'';$('mo-mn').textContent=M().name;vmUI();mmUI();mrUI();size();thumbs();showMusic();if(!S.music)$('mo-mplay').classList.add('hide');
+ $('mo-mnote').textContent=p.note||'';if(MR.songs.length){$('mr-res').classList.remove('hide');mrList();}else $('mr-res').classList.add('hide');
+ if(S.html)load(S.html,S.dur);else{$('mo-if').srcdoc='';show(0);}
+ st('📂 Đã mở dự án "'+p.name+'"'+(S.html?'':' (chưa có video)')+'.');}
+function pname(){var n=$('mo-pj').value.trim();if(!n){n='Dự án '+new Date().toLocaleString('vi-VN',{hour12:false}).replace(/:\d\d(?=\s|$)/,'');$('mo-pj').value=n;}return n.slice(0,80);}
+$('mo-psave').onclick=function(){var n=pname();ptx('readwrite',function(o){return o.put(snapshot(n));}).then(function(){st('💾 Đã lưu dự án "'+n+'" trên máy này.');try{localStorage.setItem('ideco_motion_last_proj',n)}catch(e){}plist();}).catch(function(e){st('❌ Không lưu được: '+e.message);});};
+function autosave(){var n='⏱ Bản nháp tự động';ptx('readwrite',function(o){return o.put(snapshot(n));}).catch(function(){});}
+window.__moAutosave=autosave;
+function plist(){return ptx('readonly',function(o){return o.getAll();}).then(function(all){all=(all||[]).sort(function(a,b){return b.saved-a.saved});
+ $('mo-plist').innerHTML=all.length?all.map(function(p){return '<div class="pit"><div class="nm" data-o="'+encodeURIComponent(p.name)+'">'+p.name.replace(/</g,'&lt;')+'<small>'+new Date(p.saved).toLocaleString('vi-VN',{hour12:false})+(p.S&&p.S.html?' · có video '+(p.S.dur||0).toFixed(0)+'s':'')+(p.S&&p.S.music?' · có nhạc':'')+'</small></div><button type="button" data-d="'+encodeURIComponent(p.name)+'" title="Xoá dự án">🗑</button></div>'}).join(''):'<div class="info">Chưa có dự án nào được lưu.</div>';
+ $('mo-plist').querySelectorAll('[data-o]').forEach(function(el){el.onclick=function(){var n=decodeURIComponent(el.getAttribute('data-o'));ptx('readonly',function(o){return o.get(n)}).then(function(p){if(p){restore(p);$('mo-pmod').classList.add('hide');}});};});
+ $('mo-plist').querySelectorAll('[data-d]').forEach(function(el){el.onclick=function(){var n=decodeURIComponent(el.getAttribute('data-d'));if(!confirm('Xoá dự án "'+n+'" khỏi máy này?'))return;ptx('readwrite',function(o){return o.delete(n)}).then(plist);};});
+ var last=null;try{last=localStorage.getItem('ideco_motion_last_proj')}catch(e){}var hit=all.filter(function(p){return p.name===last})[0]||all[0];
+ $('mo-plast').innerHTML=hit?'Gần nhất: <a href="#" id="mo-plo" style="color:#7dd3fc">📂 '+hit.name.replace(/</g,'&lt;')+'</a>':'';var a=$('mo-plo');if(a)a.onclick=function(e){e.preventDefault();restore(hit);};
+ return all;}).catch(function(){});}
+$('mo-popen').onclick=function(){plist();$('mo-pmod').classList.remove('hide');};$('mo-pmx').onclick=function(){$('mo-pmod').classList.add('hide');};
+$('mo-pnew').onclick=function(){if(!confirm('Tạo dự án mới? (Dự án đang làm chưa lưu sẽ mất — bấm Huỷ để lưu trước)'))return;location.reload();};
+/* tải / mở file dự án .mdproj */
+function b64(buf){var u=new Uint8Array(buf),s='',CH=32768;for(var i=0;i<u.length;i+=CH)s+=String.fromCharCode.apply(null,u.subarray(i,i+CH));return btoa(s);}
+function unb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;}
+$('mo-pexp').onclick=function(){var n=pname(),p=snapshot(n);var json=JSON.stringify(p,function(k,v){return v instanceof ArrayBuffer?{__ab:b64(v)}:v;});
+ dl(n.replace(/[\\/:*?"<>|]+/g,'_')+'.mdproj',new Blob([json],{type:'application/json'}));st('⬇ Đã tải file dự án "'+n+'.mdproj" — mở lại bằng nút ⬆ Mở file.');};
+$('mo-pimp').onclick=function(){$('mo-pfile').click();};
+$('mo-pfile').onchange=function(){var f=this.files[0];if(!f)return;f.text().then(function(t){var p=JSON.parse(t,function(k,v){return v&&typeof v==='object'&&v.__ab!=null?unb64(v.__ab):v;});if(!p||!p.fields)throw new Error('File không phải dự án Motion Studio');
+ restore(p);return ptx('readwrite',function(o){return o.put(p)});}).then(function(){plist();}).catch(function(e){st('❌ Mở file lỗi: '+e.message);});this.value='';};
+plist();
 size();vmUI();mmUI();
 /* thu gọn từng mục: bấm tiêu đề để mở/đóng; điện thoại mặc định thu gọn mục ít dùng */
 (function(){var mob=matchMedia('(max-width:760px)').matches;document.querySelectorAll('#mo .l h4').forEach(function(h){var sec=document.createElement('div');sec.className='sec';
