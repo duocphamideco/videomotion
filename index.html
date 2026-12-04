@@ -96,7 +96,7 @@
 <div class="pw"><input id="mo-gp" type="password" placeholder="Mật khẩu" autocomplete="current-password"><button type="button" class="eye" id="mo-eye" title="Hiện / ẩn mật khẩu">👁</button></div>
 <label class="ck" style="justify-content:center;margin-top:10px"><input type="checkbox" id="mo-rem" checked> Ghi nhớ trên máy này</label>
 <button class="b full" type="submit">Vào ứng dụng</button><div class="err" id="mo-ge"></div></form></div><div class="w">
-<div class="l"><h3>🎬 Motion Studio · <span id="mo-mn">MR DŨNG - Video cao cấp</span></h3><div class="pbar"><div class="row" style="align-items:flex-end"><div style="flex:2"><label>📁 Tên dự án</label><input id="mo-pj" type="text" placeholder="VD: Video UVS tháng 12"></div></div>
+<div class="l"><h3>🎬 Motion Studio <small style="font-size:11px;color:#7dd3fc">v12</small> · <span id="mo-mn">MR DŨNG - Video cao cấp</span></h3><div class="pbar"><div class="row" style="align-items:flex-end"><div style="flex:2"><label>📁 Tên dự án</label><input id="mo-pj" type="text" placeholder="VD: Video UVS tháng 12"></div></div>
 <div class="ctl" style="margin-top:6px"><button class="b" id="mo-psave" type="button">💾 Lưu</button><button class="b g" id="mo-popen" type="button">📂 Mở</button><button class="b g" id="mo-pexp" type="button">⬇ Tải file</button><button class="b g" id="mo-pimp" type="button">⬆ Mở file</button><button class="b g" id="mo-pnew" type="button">＋ Mới</button><input id="mo-pfile" type="file" accept=".mdproj,application/json" class="hide"></div>
 <div class="info" id="mo-plast" style="margin-top:4px"></div></div>
 
@@ -132,7 +132,7 @@
 <div class="row"><div><label>Âm lượng nhạc nền: <b id="mo-mvv">25%</b></label><input id="mo-mv" type="range" min="0" max="100" value="25"></div></div>
 <button class="b full" id="mo-go" type="button">✨ Tạo video motion</button>
 <h4>✏️ Sửa video</h4><textarea id="mo-e" style="min-height:56px" placeholder="VD: đổi nền đỏ cam, chữ to hơn, chuyển cảnh nhanh hơn"></textarea>
-<div class="row"><button class="b g" id="mo-ed" type="button" style="flex:2">✏️ Sửa theo yêu cầu</button><button class="b g" id="mo-undo" type="button" style="flex:1">↶ Hoàn tác</button></div>
+<div class="row"><button class="b g" id="mo-ed" type="button" style="flex:2">✏️ Sửa theo yêu cầu</button><button class="b g" id="mo-undo" type="button" style="flex:1">↶ Hoàn tác</button></div><button class="b full" id="mo-fiximg" type="button" style="background:#b45309">📌 Đưa ảnh tham chiếu vào video (AI dựng lại cảnh có ảnh)</button>
 <h4>💰 Credit Kie</h4>
 <div class="row"><div><label>Đơn giá (đồng / 1 credit)</label><input id="mo-rate" type="text" inputmode="decimal" value="130"></div><div><label>Credit còn lại</label><input id="mo-bal" type="text" readonly value="…"></div></div>
 <div class="info" id="mo-cost">Video gần nhất: chưa có</div>
@@ -310,6 +310,20 @@ function userMsg(desc,D,autoDur){var t='Thời lượng D = '+(autoDur?'bạn t�
  return parts;}
 function extract(t){var m2=t.match(/```html\s*([\s\S]*?)```/i)||t.match(/```\s*(<!DOCTYPE[\s\S]*?)```/i);var h=(m2?m2[1]:t).trim();if(!/<html|<!doctype/i.test(h))throw new Error(M().name+' không trả về HTML hợp lệ');return h;}
 /* ---------- tạo / sửa ---------- */
+function imgSeen(tl){try{var w=$('mo-if').contentWindow,d=w.document,A=S.W*S.H,refs=S.imgs.map(function(x){return x.data.slice(0,200)}),hit=[],N=40;
+ function op(el){var o=1;for(var e=el;e&&e.nodeType===1;e=e.parentElement){var cs=w.getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')return 0;o*=parseFloat(cs.opacity)||0;}return o;}
+ for(var i=0;i<=N;i++){var t=S.dur*i/N;tl.time(Math.min(t,S.dur-1e-3));var ok=false;
+  d.querySelectorAll('img,[style*="data:image"],*').forEach(function(el){if(ok)return;var src=el.tagName==='IMG'?el.currentSrc||el.src:w.getComputedStyle(el).backgroundImage||'';if(!src||src.indexOf('data:image')<0)return;
+   if(!refs.some(function(r){return src.indexOf(r.slice(30,120))>=0}))return;var b=el.getBoundingClientRect(),a=Math.max(0,Math.min(b.right,S.W)-Math.max(b.left,0))*Math.max(0,Math.min(b.bottom,S.H)-Math.max(b.top,0));
+   if(a/A>=.04&&op(el)>.25)ok=true;});
+  if(ok)hit.push(t);}
+ var canvasUse=/TextureLoader|PIXI\.(Assets|Sprite|Texture)/.test(S.html)&&imgsUsed(S.html)>0;
+ return {secs:hit,canvas:canvasUse};}catch(e){return null;}}
+async function fixImgs(){if(!S.html||!S.imgs.length)return;st('⏳ Ảnh chưa hiển thị rõ — '+M().name+' đang dựng lại cảnh có ảnh…');
+ var n=S.imgs.length,seg=S.dur/(n+1),plan=S.imgs.map(function(x,i){var a=(seg*(i+0.5)).toFixed(1),b=(seg*(i+0.5)+Math.max(3,seg)).toFixed(1);return '- Ảnh '+(i+1)+' ("ref://'+(i+1)+'"): HIỆN RÕ từ giây '+a+' đến '+b+', <img> đặt giữa khung, rộng 55–70% khung, opacity 1, z-index cao nhất trên nền (dưới chữ), có hiệu ứng zoom nhẹ/trượt/xoay 3D bằng CSS transform; không bị che, không opacity 0.';}).join('\n');
+ var parts=userMsg(S.lastPrompt,S.dur,false);parts[0].text='VIDEO HIỆN TẠI KHÔNG HIỂN THỊ ẢNH THAM CHIẾU. Sửa mã dưới đây để ảnh hiện rõ đúng kế hoạch, giữ nguyên các phần khác:\n'+plan+'\nBắt buộc dùng thẻ <img src="ref://N"> viết TRỰC TIẾP trong HTML (không ghép chuỗi bằng JS).\n\nMã hiện tại:\n```html\n'+S.html+'\n```\n\nBối cảnh:\n'+parts[0].text+'\n\nTrả lại TOÀN BỘ HTML đã sửa trong khối ```html```.';
+ var t=await call([{role:'system',content:sys()},{role:'user',content:parts}],'medium');S.prevHtml=S.html;load(extract(t),S.dur);await waitReady();}
+$('mo-fiximg').onclick=function(){if(!S.html){st('Chưa có video.');return;}if(!S.imgs.length){st('Chưa có ảnh tham chiếu.');return;}$('mo-use').checked=true;busy(true);__moTrack('Đưa ảnh vào video',function(){return fixImgs().catch(function(e){st('❌ '+e.message);}).then(function(){busy(false);});});};
 function needImgs(){return S.imgs.length&&$('mo-use').checked;}
 function imgsUsed(h){var n=0;for(var i=1;i<=S.imgs.length;i++)if(h.indexOf('ref://'+i)>=0)n++;return n;}
 function busy(b){['mo-go','mo-ed','mo-rec','mo-vtest'].forEach(function(i){$(i).disabled=b;});}
@@ -326,6 +340,7 @@ async function goRun(){var desc=$('mo-p').value.trim();if(!desc){st('Nhập mô 
  if(needImgs()&&!imgsUsed(extract(t))){st('⏳ AI chưa đưa ảnh vào — đang yêu cầu dựng lại có ảnh…');
   t=await call([{role:'system',content:sys()},{role:'user',content:um},{role:'assistant',content:t},{role:'user',content:'Bạn CHƯA đưa ảnh tham chiếu vào video. Hãy viết lại TOÀN BỘ video, bắt buộc dùng đủ '+S.imgs.length+' ảnh qua các địa chỉ "ref://1"…"ref://'+S.imgs.length+'" như hướng dẫn, dựng cảnh theo nội dung ảnh.'}],'medium');}
  var me=await musicP;if(me)st('⚠ Nhạc nền chưa tạo được: '+me.message);load(extract(t),D);
+ await waitReady();if(needImgs()&&S.imgSeen&&!S.imgSeen.secs.length&&!S.imgSeen.canvas){await fixImgs();}
  }catch(e){st('❌ '+e.message);}busy(false);};
 $('mo-ed').onclick=function(){if(!S.html||!$('mo-e').value.trim())return edRun();return __moTrack('Sửa video',edRun);};
 async function edRun(){var e=$('mo-e').value.trim();if(!S.html){st('Chưa có video để sửa.');return;}if(!e)return;busy(true);stopAll();st('⏳ '+M().name+' đang sửa: '+e.slice(0,60)+'…');
@@ -339,10 +354,20 @@ async function edRun(){var e=$('mo-e').value.trim();if(!S.html){st('Chưa có vi
 $('mo-undo')&&($('mo-undo').onclick=function(){if(!S.prevHtml){st('Chưa có bản trước để quay lại.');return;}var h=S.html;load(S.prevHtml,S.dur);S.prevHtml=h;});
 var PRE='<script>(function(g){HTMLCanvasElement.prototype.getContext=function(t,o){if(/webgl/i.test(String(t)))o=Object.assign({},o||{},{preserveDrawingBuffer:true});return g.call(this,t,o)}})(HTMLCanvasElement.prototype.getContext)<\/script>';
 function render(h){return String(h).replace(/(?:ref:\/\/|REF_IMG_?)(\d+)/g,function(m,n){var x=S.imgs[+n-1];return x?x.data:m;});}
-function load(h,D){S.html=h;var r=render(h),f=$('mo-if');f.srcdoc=/<head[^>]*>/i.test(r)?r.replace(/<head[^>]*>/i,function(m){return m+PRE}):PRE+r;f.onload=function(){var n=0;(function w(){var tl=tlx();if(!tl&&n++<40)return setTimeout(w,200);
+function refPre(){var a=S.imgs.map(function(x){return x.data});
+ return '<script>window.__REFS='+JSON.stringify(a)+';(function(){var R=function(v){return typeof v==="string"?v.replace(/(?:ref:\\/\\/|REF_IMG_?)(\\d+)/g,function(m,n){return window.__REFS[n-1]||m}):v};window.__refResolve=R;'+
+ 'var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src");Object.defineProperty(HTMLImageElement.prototype,"src",{get:d.get,set:function(v){d.set.call(this,R(v))},configurable:true});'+
+ 'var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(k,v){return sa.call(this,k,R(v))};'+
+ 'var sp=CSSStyleDeclaration.prototype.setProperty;CSSStyleDeclaration.prototype.setProperty=function(k,v,p){return sp.call(this,k,R(v),p)};'+
+ '["backgroundImage","background","content"].forEach(function(k){var o=Object.getOwnPropertyDescriptor(CSSStyleDeclaration.prototype,k);if(o&&o.set)Object.defineProperty(CSSStyleDeclaration.prototype,k,{get:o.get,set:function(v){o.set.call(this,R(v))},configurable:true})});'+
+ 'var f0=window.fetch;window.fetch=function(u,o){if(typeof u==="string"&&/^(ref:\\/\\/|REF_IMG)/.test(u))u=R(u);return f0.call(this,u,o)};'+
+ 'new MutationObserver(function(ms){ms.forEach(function(m){var t=m.target;if(m.type==="attributes"){var v=t.getAttribute(m.attributeName);if(v&&/ref:\\/\\/\\d/.test(v))sa.call(t,m.attributeName,R(v))}else m.addedNodes.forEach(function(n){if(n.nodeType===1&&n.outerHTML&&/ref:\\/\\/\\d/.test(n.outerHTML)){[n].concat([].slice.call(n.querySelectorAll("*"))).forEach(function(e){[].slice.call(e.attributes).forEach(function(at){if(/ref:\\/\\/\\d/.test(at.value))sa.call(e,at.name,R(at.value))})})}})})}).observe(document.documentElement,{subtree:true,childList:true,attributes:true});'+
+ '})()<\/script>';}
+function waitReady(){var h=S.html;return new Promise(function(r){var n=0;(function w(){if(S._ready===h||n++>60)return r();setTimeout(w,200);})();});}
+function load(h,D){S.html=h;S._ready=null;var r=render(h),f=$('mo-if'),pre=PRE+(S.imgs.length?refPre():'');f.srcdoc=/<head[^>]*>/i.test(r)?r.replace(/<head[^>]*>/i,function(m){return m+pre}):pre+r;f.onload=function(){var n=0;(function w(){var tl=tlx();if(!tl&&n++<40)return setTimeout(w,200);
  if(!tl){st('⚠ Video chưa chạy được (thiếu timeline). Bấm Sửa với yêu cầu: "sửa lỗi để video chạy được".');return;}
  S.dur=Math.max(D||0,tl.duration()||0)||S.dur;tl.progress(0).pause();show(0);
- try{window.__moAutosave&&__moAutosave();}catch(e){}var cb=(S.html.match(/<!--\s*Kết hợp:\s*([\s\S]*?)-->/i)||[])[1];st('✔ Xong — '+S.dur.toFixed(1)+'s · '+S.W+'×'+S.H+(S.voice?' · có giọng đọc':'')+(needImgs()?' · đã dựng '+imgsUsed(S.html)+'/'+S.imgs.length+' ảnh':'')+'. Bấm ▶ để xem, ⬇ để xuất MP4.'+(cb?'\n🤖 Đã kết hợp: '+cb.trim().slice(0,300):''));})();};fit();}
+ S.imgSeen=needImgs()?imgSeen(tl):null;S._ready=S.html;tl.progress(0).pause();show(0);try{window.__moAutosave&&__moAutosave();}catch(e){}var cb=(S.html.match(/<!--\s*Kết hợp:\s*([\s\S]*?)-->/i)||[])[1];st('✔ Xong — '+S.dur.toFixed(1)+'s · '+S.W+'×'+S.H+(S.voice?' · có giọng đọc':'')+(needImgs()?(S.imgSeen&&S.imgSeen.secs.length?' · ✅ ảnh hiển thị rõ ở giây '+S.imgSeen.secs[0].toFixed(1)+'–'+S.imgSeen.secs[S.imgSeen.secs.length-1].toFixed(1):S.imgSeen&&S.imgSeen.canvas?' · ảnh dùng trong cảnh 3D/WebGL':' · ⚠ ảnh CHƯA hiển thị rõ — bấm "📌 Đưa ảnh vào" để AI dựng lại'):'')+'. Bấm ▶ để xem, ⬇ để xuất MP4.'+(cb?'\n🤖 Đã kết hợp: '+cb.trim().slice(0,300):''));})();};fit();}
 function tlx(){try{return $('mo-if').contentWindow.__tl;}catch(e){return null;}}
 /* ---------- phát kèm âm thanh ---------- */
 var playing=false,t0=0,ac=null,nodes=[],fallbackAudio=null;
