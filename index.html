@@ -96,7 +96,7 @@
 <div class="pw"><input id="mo-gp" type="password" placeholder="Mật khẩu" autocomplete="current-password"><button type="button" class="eye" id="mo-eye" title="Hiện / ẩn mật khẩu">👁</button></div>
 <label class="ck" style="justify-content:center;margin-top:10px"><input type="checkbox" id="mo-rem" checked> Ghi nhớ trên máy này</label>
 <button class="b full" type="submit">Vào ứng dụng</button><div class="err" id="mo-ge"></div></form></div><div class="w">
-<div class="l"><h3>🎬 Motion Studio <small style="font-size:11px;color:#7dd3fc">v17</small> · <span id="mo-mn">MR DŨNG - Video cao cấp</span></h3><div class="pbar"><div class="row" style="align-items:flex-end"><div style="flex:2"><label>📁 Tên dự án</label><input id="mo-pj" type="text" placeholder="VD: Video UVS tháng 12"></div></div>
+<div class="l"><h3>🎬 Motion Studio <small style="font-size:11px;color:#7dd3fc">v18</small> · <span id="mo-mn">MR DŨNG - Video cao cấp</span></h3><div class="pbar"><div class="row" style="align-items:flex-end"><div style="flex:2"><label>📁 Tên dự án</label><input id="mo-pj" type="text" placeholder="VD: Video UVS tháng 12"></div></div>
 <div class="ctl" style="margin-top:6px"><button class="b" id="mo-psave" type="button">💾 Lưu</button><button class="b g" id="mo-popen" type="button">📂 Mở</button><button class="b g" id="mo-pexp" type="button">⬇ Tải file</button><button class="b g" id="mo-pimp" type="button">⬆ Mở file</button><button class="b g" id="mo-pnew" type="button">＋ Mới</button><input id="mo-pfile" type="file" accept=".mdproj,application/json" class="hide"></div>
 <div class="info" id="mo-plast" style="margin-top:4px"></div></div>
 
@@ -280,17 +280,37 @@ async function call(msgs,effort){var base=$('mo-st').textContent,lastErr,useM=nu
  var msg=lastErr&&lastErr.message||'lỗi';if(/fetch|network|kết nối/i.test(msg))msg='Mất kết nối mạng khi chờ AI ('+msg+'). Hãy giữ màn hình sáng, không chuyển ứng dụng khác trong lúc tạo, dùng Wi-Fi ổn định rồi bấm Tạo lại.';throw new Error(msg);}
 var WL=null;async function wakeOn(){try{if(navigator.wakeLock&&(!WL||WL.released))WL=await navigator.wakeLock.request('screen');}catch(e){}}
 /* ---------- giọng đọc KIE TTS: khoá vùng miền ---------- */
-async function tts(text){var R=REGION[$('mo-vreg').value]||REGION.nam,vv=$('mo-vv').value.split('|'),extra=$('mo-vp').value.trim();
- var c=await fetch('https://api.kie.ai/api/v1/jobs/createTask',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEY},body:JSON.stringify({model:$('mo-tm').value,input:{temperature:.55,
+async function tts(text,model){var R=REGION[$('mo-vreg').value]||REGION.nam,vv=$('mo-vv').value.split('|'),extra=$('mo-vp').value.trim();
+ var c=await fetch('https://api.kie.ai/api/v1/jobs/createTask',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEY},body:JSON.stringify({model:model||$('mo-tm').value,input:{temperature:.55,
   scene:R.scene+' Thuyết minh cho video giới thiệu/quảng cáo của công ty IDECO.',sample_context:R.ctx+' Giọng '+vv[1]+'.',
   speakers:[{speaker_id:'Speaker 1',voice_name:vv[0]}],dialogue_turns:[{speaker_id:'Speaker 1',style:R.style+' Người đọc là '+vv[1]+'. Thuyết minh tiếng Việt rõ chữ, nhịp đều, ngắt nghỉ tự nhiên, đọc rõ số và tên thương hiệu.'+(extra?' YÊU CẦU THÊM: '+extra+' (vẫn giữ đúng giọng vùng miền đã nêu).':''),text:text}]}})});
  var j=await c.json().catch(function(){return{}});if(!c.ok||Number(j.code||200)!==200)throw new Error('Giọng đọc: '+(j.msg||('HTTP '+c.status)));
  var id=j.data&&j.data.taskId;if(!id)throw new Error('Giọng đọc không trả mã tác vụ');
- for(var n=0;n<150;n++){await sleep(n?1200:600);var r=await fetch('https://api.kie.ai/api/v1/jobs/recordInfo?taskId='+encodeURIComponent(id),{headers:{Authorization:'Bearer '+KEY},cache:'no-store'});
+ for(var n=0;n<75;n++){await sleep(n?1200:600);var r=await fetch('https://api.kie.ai/api/v1/jobs/recordInfo?taskId='+encodeURIComponent(id),{headers:{Authorization:'Bearer '+KEY},cache:'no-store'});
   var d=(await r.json().catch(function(){return{}})).data||{},s=String(d.state||'').toLowerCase();
   if(s==='fail')throw new Error('Giọng đọc lỗi: '+(d.failMsg||d.failCode||''));
   if(s==='success'){var o={};try{o=JSON.parse(d.resultJson||'{}')}catch(e){}var u=o.resultUrls||o.result_urls||o.urls||o.url;u=Array.isArray(u)?u[0]:u;if(!u)throw new Error('Giọng đọc không trả file');return u;}}
  throw new Error('Giọng đọc quá thời gian');}
+/* GIỌNG ĐỌC CHỐNG TIMEOUT: chia lời thành đoạn ngắn (≤ 200 ký tự), đọc song song 3 đoạn,
+   mỗi đoạn thử: máy đọc đã chọn → máy đọc còn lại → thử lại; rồi ghép thành 1 file WAV + mốc thời gian chính xác từng đoạn. */
+function ttsChunks(text){var ss=String(text).replace(/\s+/g,' ').trim().split(/(?<=[.!?…;:])\s+/).filter(Boolean),out=[],cur='';
+ ss.forEach(function(x){while(x.length>200){var k=x.lastIndexOf(',',200);if(k<60)k=x.lastIndexOf(' ',200);if(k<60)k=200;if(cur){out.push(cur);cur='';}out.push(x.slice(0,k+1).trim());x=x.slice(k+1).trim();}
+  if(cur&&(cur+' '+x).length>200){out.push(cur);cur=x;}else cur=cur?cur+' '+x:x;});if(cur)out.push(cur);return out;}
+async function ttsChunk(text,onTry){var m1=$('mo-tm').value,m2=m1.indexOf('lite')>=0?'google/gemini-3-8-flash-tts':'google/gemini-3-8-flash-lite-tts',plan=[m1,m2,m1,m2],last;
+ for(var i=0;i<plan.length;i++){try{if(onTry)onTry(i);var u=await tts(text,plan[i]);var r=await fetch(u);if(!r.ok)throw new Error('Không tải được file giọng');return await r.arrayBuffer();}catch(e){last=e;await sleep(1500*(i+1));}}
+ throw last||new Error('Giọng đọc lỗi');}
+async function ttsBuild(text){var parts=ttsChunks(text),SR=24000,oc=new OfflineAudioContext(1,1,SR),bufs=new Array(parts.length),next=0,done=0,fails=0;
+ async function worker(){while(next<parts.length){var i=next++;try{var ab=await ttsChunk(parts[i],function(k){if(k)st('⏳ Giọng đọc đoạn '+(i+1)+' chậm — đang thử lại lần '+(k+1)+'…');});bufs[i]=await oc.decodeAudioData(ab);}catch(e){bufs[i]=null;fails++;}done++;st('⏳ Đang tạo giọng đọc '+done+'/'+parts.length+' đoạn…');}}
+ await Promise.all([worker(),worker(),worker()]);
+ if(!bufs.some(Boolean))throw new Error('Giọng đọc: máy chủ Kie không phản hồi (generate task time out). Thử lại sau ít phút hoặc đổi "Máy đọc" sang Flash-Lite.');
+ var gap=Math.round(.28*SR),len=0;bufs.forEach(function(b,i){var n=b?b.length:Math.round(Math.max(1.2,parts[i].split(' ').length/2.6)*SR);len+=n+(i<bufs.length-1?gap:0);});
+ var pcm=new Float32Array(len),o=0,cues=[];bufs.forEach(function(b,i){var n=b?b.length:Math.round(Math.max(1.2,parts[i].split(' ').length/2.6)*SR);if(b){var d=b.getChannelData(0);pcm.set(d.subarray(0,n),o);}
+  cues.push({start:+(o/SR).toFixed(2),end:+((o+n)/SR).toFixed(2),text:parts[i]});o+=n+(i<bufs.length-1?gap:0);});
+ var wav=new ArrayBuffer(44+len*2),v=new DataView(wav);function w(p,x){for(var k=0;k<x.length;k++)v.setUint8(p+k,x.charCodeAt(k));}
+ w(0,'RIFF');v.setUint32(4,36+len*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,len*2,true);
+ for(var k2=0;k2<len;k2++){var x2=Math.max(-1,Math.min(1,pcm[k2]));v.setInt16(44+k2*2,x2<0?x2*32768:x2*32767,true);}
+ if(fails)setTimeout(function(){st('⚠ '+fails+'/'+parts.length+' đoạn giọng đọc lỗi — các đoạn đó chỉ có phụ đề. Bấm Tạo lại để đọc lại.');},50);
+ var url=URL.createObjectURL(new Blob([wav],{type:'audio/wav'}));return {buf:wav,url:url,blob:url,dur:len/SR,name:'giong_doc.wav',cuesRel:cues};}
 async function decodeDur(buf){var ac=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100);return (await ac.decodeAudioData(buf.slice(0))).duration;}
 async function loadVoice(url){var v={url:url,buf:null,dur:0};
  try{var r=await fetch(url);if(r.ok){v.buf=await r.arrayBuffer();v.blob=URL.createObjectURL(new Blob([v.buf]));v.dur=await decodeDur(v.buf);}}catch(e){}
@@ -323,8 +343,8 @@ async function prepVoice(desc,D){var vm=$('mo-vm').value;
  }else{var txt2=$('mo-vt').value.trim();
   if(!txt2){if(vm==='own')throw new Error('Nhập lời lồng tiếng trước.');st('⏳ '+M().name+' đang viết lời thuyết minh…');txt2=await narrationText(desc,D?Math.max(3,D-1.5):0);$('mo-vt').value=txt2;}
   var key=txt2+'|'+$('mo-vv').value+'|'+$('mo-vreg').value+'|'+$('mo-tm').value+'|'+$('mo-vp').value;
-  if(!S.voice||S.voice.key!==key){st('⏳ Đang tạo giọng đọc '+$('mo-vreg').selectedOptions[0].text+'…');S.voice=await loadVoice(await tts(txt2));S.voice.key=key;}
-  S.voice.text=txt2;S.cues=makeCues(txt2,S.voice.dur,.5);}
+  if(!S.voice||S.voice.key!==key){st('⏳ Đang tạo giọng đọc '+$('mo-vreg').selectedOptions[0].text+'…');S.voice=await ttsBuild(txt2);S.voice.key=key;}
+  S.voice.text=txt2;S.cues=S.voice.cuesRel?S.voice.cuesRel.map(function(c){return {start:+(c.start+.5).toFixed(2),end:+(c.end+.5).toFixed(2),text:c.text}}):makeCues(txt2,S.voice.dur,.5);}
  if(!D)D=Math.ceil(S.voice.dur+1.5);else if(D<S.voice.dur+.5)st('⚠ Giọng đọc dài '+S.voice.dur.toFixed(1)+'s, hơn thời lượng bạn nhập.');
  return D;}
 $('mo-vtest').onclick=function(){return __moTrack('Nghe thử giọng',vtRun);};
