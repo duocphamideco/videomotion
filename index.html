@@ -45,6 +45,12 @@
 #mr-sel .hd{position:absolute;top:0;bottom:0;width:16px;background:#22d3ee;cursor:ew-resize}#mr-sel .hd.mrl{left:-8px;border-radius:6px 0 0 6px}#mr-sel .hd.mrr{right:-8px;border-radius:0 6px 6px 0}
 #mr-sel .hd::after{content:'';position:absolute;left:6px;top:40%;width:4px;height:20%;background:#04313b;border-radius:2px}
 #mr-ph{position:absolute;top:0;bottom:0;width:2px;background:#fbbf24;display:none;pointer-events:none}
+#mo .srcl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#mo .srcl span{font-size:12px;background:#0c1630;border:1px solid #2a3c66;border-radius:999px;padding:4px 10px;color:#dbe7ff}#mo .srcl span b{color:#fca5a5;cursor:pointer;margin-left:6px}
+#mo-sb{position:absolute;inset:0;z-index:7;background:#000b;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}#mo-sb.hide{display:none}
+#mo-sb .sbbox{width:100%;max-width:860px;max-height:100%;overflow:auto;background:#0b1530;border:1px solid #2a3c66;border-radius:16px}
+#mo-sb .mrhd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #1e2b4a;position:sticky;top:0;background:#0b1530;z-index:2}#mo-sb .mrbd{padding:12px 16px 16px}
+#mo-sb .sc{border:1px solid #2a3c66;border-radius:12px;padding:10px;margin-top:8px;background:#0c1630}#mo-sb .sc .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:700;color:#7dd3fc}
+#mo-sb .sc .hd input{width:64px}#mo-sb .sc .hd select{width:auto}#mo-sb .sc textarea{min-height:44px;margin-top:4px}#mo-sb .sc .del{margin-left:auto;background:none;border:0;color:#fca5a5;font-size:18px;cursor:pointer}
 #mo .info{font-size:12px;color:#9fb3d9}
 #mo h4.tg{cursor:pointer;user-select:none;display:flex;justify-content:space-between;align-items:center}#mo h4.tg::after{content:'▾';font-size:14px;transition:transform .2s}#mo h4.tg.shut::after{transform:rotate(-90deg)}
 #mo .sec.shut{display:none}
@@ -92,17 +98,29 @@
 <div class="ctl" style="margin-top:6px"><button class="b g" id="mr-fit" type="button">↔ Khớp độ dài video</button><button class="b" id="mr-ps" type="button" style="background:#0891b2">▶ Nghe trong block</button><label class="ck" style="margin:0 6px"><input type="checkbox" id="mr-loop"> 🔁 Lặp</label><label class="ck" style="margin:0 6px"><input type="checkbox" id="mr-edge" checked> 🎧 Nghe mép khi kéo</label><button class="b" id="mr-ins" type="button">⤵ Chèn vào video</button></div></div>
 <div class="st" id="mr-stt"></div></div></div></div>
 <div id="mo-pmod" class="hide"><div class="mrbox" style="max-width:520px"><div class="mrhd"><b>📂 Dự án đã lưu trên máy này</b><button type="button" class="x" id="mo-pmx" style="position:static">✕</button></div><div class="mrbd"><div id="mo-plist"></div><div class="info" style="margin-top:8px">"⏱ Bản nháp tự động" được lưu mỗi khi tạo/sửa video hoặc chèn nhạc. Dự án lưu trong trình duyệt của máy này; muốn chuyển máy khác hãy dùng ⬇ Tải file.</div></div></div></div>
+<div id="mo-sb" class="hide"><div class="sbbox"><div class="mrhd"><b>📋 Kịch bản video — xem &amp; sửa trước khi dựng</b><button type="button" class="x" id="mo-sbx" style="position:static">✕</button></div>
+<div class="mrbd"><div class="info" id="mo-sbinfo"></div><div id="mo-sbl"></div>
+<div class="ctl" style="margin-top:10px"><button class="b" id="mo-sbok" type="button">🎬 Dựng video theo kịch bản</button><button class="b g" id="mo-sbre" type="button">🔁 Lập lại kịch bản</button><button class="b g" id="mo-sbadd" type="button">＋ Thêm cảnh</button></div></div></div></div>
 <div id="mo-gate"><form id="mo-gf" autocomplete="on"><h3 style="margin:0 0 4px">🔐 Motion Studio</h3><div class="info" style="margin-bottom:12px">Nhập mật khẩu để sử dụng</div>
 <div class="pw"><input id="mo-gp" type="password" placeholder="Mật khẩu" autocomplete="current-password"><button type="button" class="eye" id="mo-eye" title="Hiện / ẩn mật khẩu">👁</button></div>
 <label class="ck" style="justify-content:center;margin-top:10px"><input type="checkbox" id="mo-rem" checked> Ghi nhớ trên máy này</label>
 <button class="b full" type="submit">Vào ứng dụng</button><div class="err" id="mo-ge"></div></form></div><div class="w">
-<div class="l"><h3>🎬 Motion Studio <small style="font-size:11px;color:#7dd3fc">v20</small> · <span id="mo-mn">MR DŨNG - Video cao cấp</span></h3><div class="pbar"><div class="row" style="align-items:flex-end"><div style="flex:2"><label>📁 Tên dự án</label><input id="mo-pj" type="text" placeholder="VD: Video UVS tháng 12"></div></div>
+<div class="l"><h3>🎬 Motion Studio <small style="font-size:11px;color:#7dd3fc">v21</small> · <span id="mo-mn">MR DŨNG - Video cao cấp</span></h3><div class="pbar"><div class="row" style="align-items:flex-end"><div style="flex:2"><label>📁 Tên dự án</label><input id="mo-pj" type="text" placeholder="VD: Video UVS tháng 12"></div></div>
 <div class="ctl" style="margin-top:6px"><button class="b" id="mo-psave" type="button">💾 Lưu</button><button class="b g" id="mo-popen" type="button">📂 Mở</button><button class="b g" id="mo-pexp" type="button">⬇ Tải file</button><button class="b g" id="mo-pimp" type="button">⬆ Mở file</button><button class="b g" id="mo-pnew" type="button">＋ Mới</button><input id="mo-pfile" type="file" accept=".mdproj,application/json" class="hide"></div>
 <div class="info" id="mo-plast" style="margin-top:4px"></div></div>
 
 <div class="row"><div><label>Model AI</label><select id="mo-m"><option value="carbon">MR DŨNG - Video cao cấp</option><option value="neon">MR DŨNG - Video chuẩn</option><option value="terra">MR DŨNG - Video dự phòng (GPT 6.2 Sol)</option></select></div>
 <div><label>Bộ chuyển động</label><select id="mo-lib"><option value="auto">🤖 Tự động – AI chọn &amp; kết hợp</option><option value="gsap">GSAP – chuyển động mượt chuyên nghiệp</option><option value="pixi">PixiJS – hiệu ứng ánh sáng, hạt (WebGL nhanh)</option><option value="three">3D three.js – dựng ảnh thành 3D</option><option value="cine3d">🌟 3D điện ảnh – ánh sáng, bóng, phản chiếu, bloom</option></select></div></div>
-<label>Mô tả video motion</label><textarea id="mo-p" placeholder="VD: Video giới thiệu kem chống nắng UVS: tiêu đề bay vào, 3 ưu điểm hiện lần lượt, logo và hotline ở cuối, tông xanh dương sang trọng"></textarea>
+<label>✍️ Yêu cầu / mô tả video</label><textarea id="mo-p" placeholder="VD: Video giới thiệu kem chống nắng UVS: tiêu đề bay vào, 3 ưu điểm hiện lần lượt, logo và hotline ở cuối, tông xanh dương sang trọng"></textarea>
+<div class="row"><div><label>🎯 Loại video</label><select id="mo-type"><option value="free">Tự do theo mô tả</option><option value="guide">Hướng dẫn sử dụng ứng dụng / phần mềm</option><option value="product">Giới thiệu sản phẩm</option><option value="knowledge">Chia sẻ thông tin – kiến thức</option><option value="summary">Tóm tắt tài liệu / video YouTube</option><option value="ads">Quảng cáo bán hàng – khuyến mãi</option><option value="dealer">Tuyển đại lý – hợp tác</option><option value="training">Đào tạo nội bộ (SOP, quy trình)</option></select></div></div>
+<label>📎 Tài liệu nguồn (ứng dụng .html, PDF, Word, Excel, TXT, ảnh…) — AI đọc &amp; phân tích để làm video</label>
+<input id="mo-src" type="file" multiple accept=".html,.htm,.pdf,.docx,.xlsx,.xls,.csv,.txt,.md,.json,image/*">
+<div id="mo-srcl" class="srcl"></div>
+<label>🔗 Link YouTube / trang web (tuỳ chọn)</label><input id="mo-link" type="text" placeholder="https://www.youtube.com/watch?v=… hoặc https://…">
+<label>📝 Ghi chú / nội dung dán thêm (tuỳ chọn — ví dụ phụ đề YouTube, ý chính cần nói)</label><textarea id="mo-note" style="min-height:56px"></textarea>
+<label class="ck"><input type="checkbox" id="mo-plan" checked> 📋 Lập kịch bản từng cảnh trước khi dựng (xem &amp; sửa được)</label>
+<label class="ck"><input type="checkbox" id="mo-qa" checked> 🔍 AI tự kiểm tra hình &amp; nâng cấp sau khi dựng (tốn thêm ~1 lượt AI)</label>
+
 <div class="row"><div><label>Thời lượng (giây)</label><input id="mo-d" type="text" inputmode="numeric" placeholder="Tự động"></div>
 <div><label>Khung hình</label><select id="mo-a"><option value="16:9">16:9 ngang</option><option value="9:16">9:16 dọc</option><option value="1:1">1:1 vuông</option><option value="4:5">4:5 Facebook</option></select></div>
 <div><label>Chất lượng</label><select id="mo-q"><option value="1080">1080p</option><option value="720">720p</option></select></div></div>
@@ -368,7 +386,7 @@ function sys(){var L=lib();if(L==='cine3d')L='cine3d';
  '- Nạp GSAP 3.12.5 từ https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js (plugin GSAP cùng phiên bản trên cdnjs được phép). Font từ Google Fonts.\n'+
  (L==='cine3d'?CINE:L==='three'?'- DÙNG 3D three.js r128: https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js. Renderer antialias, setPixelRatio(1), đúng khung, nằm dưới lớp chữ. KHÔNG requestAnimationFrame: chuyển động 3D do tl điều khiển, gọi renderer.render(scene,camera) trong tl.eventCallback("onUpdate") và 1 lần lúc đầu (chờ texture tải xong rồi render lại). DỰNG ẢNH THÀNH 3D: mỗi ảnh tham chiếu là texture (TextureLoader, crossOrigin "anonymous") đặt lên mặt phẳng/khối hộp sản phẩm/thẻ bo góc trong không gian 3D; tạo chiều sâu bằng nhiều lớp parallax, camera dolly/orbit chậm, xoay nhẹ, đổ bóng, phản chiếu sàn, ánh sáng studio (Ambient+Directional+Spot), MeshPhysicalMaterial bóng bẩy. Có thể dùng hạt bụi sáng (Points) cho chiều sâu.\n':L==='pixi'?'- DÙNG PixiJS 7.3.2: https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.3.2/pixi.min.js. new PIXI.Application({width,height,antialias:true,autoStart:false,backgroundAlpha:0}), canvas nằm dưới lớp chữ HTML. app.ticker.stop(); mọi thuộc tính sprite/hạt/bộ lọc do tl tween và gọi app.renderer.render(app.stage) trong tl.eventCallback("onUpdate"). Tạo hiệu ứng ánh sáng, hạt lấp lánh, gradient chuyển động, blur/glow (BlurFilter, ColorMatrixFilter), ảnh tham chiếu làm Sprite (Assets.load) với hiệu ứng zoom/ken-burns/parallax. Hạt dùng vị trí tính từ chỉ số (không random).\n':L==='auto'?AUTO_INTRO+CINE+'- DÙNG 3D three.js r128: https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js. Renderer antialias, setPixelRatio(1), đúng khung, nằm dưới lớp chữ. KHÔNG requestAnimationFrame: chuyển động 3D do tl điều khiển, gọi renderer.render(scene,camera) trong tl.eventCallback("onUpdate") và 1 lần lúc đầu (chờ texture tải xong rồi render lại). DỰNG ẢNH THÀNH 3D: mỗi ảnh tham chiếu là texture (TextureLoader, crossOrigin "anonymous") đặt lên mặt phẳng/khối hộp sản phẩm/thẻ bo góc trong không gian 3D; tạo chiều sâu bằng nhiều lớp parallax, camera dolly/orbit chậm, xoay nhẹ, đổ bóng, phản chiếu sàn, ánh sáng studio (Ambient+Directional+Spot), MeshPhysicalMaterial bóng bẩy. Có thể dùng hạt bụi sáng (Points) cho chiều sâu.\n'+'- DÙNG PixiJS 7.3.2: https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.3.2/pixi.min.js. new PIXI.Application({width,height,antialias:true,autoStart:false,backgroundAlpha:0}), canvas nằm dưới lớp chữ HTML. app.ticker.stop(); mọi thuộc tính sprite/hạt/bộ lọc do tl tween và gọi app.renderer.render(app.stage) trong tl.eventCallback("onUpdate"). Tạo hiệu ứng ánh sáng, hạt lấp lánh, gradient chuyển động, blur/glow (BlurFilter, ColorMatrixFilter), ảnh tham chiếu làm Sprite (Assets.load) với hiệu ứng zoom/ken-burns/parallax. Hạt dùng vị trí tính từ chỉ số (không random).\n'+'- Vẽ bằng CSS/SVG/canvas; dùng plugin GSAP miễn phí (MotionPathPlugin, TextPlugin cùng phiên bản trên cdnjs) để chữ và đường chuyển động mượt.\n':'- Vẽ bằng CSS/SVG/canvas; dùng plugin GSAP miễn phí (MotionPathPlugin, TextPlugin cùng phiên bản trên cdnjs) để chữ và đường chuyển động mượt.\n')+
  '- DUY NHẤT một timeline: const tl=gsap.timeline({paused:true}); window.__tl=tl; window.__timelines={main:tl}; tổng thời lượng ĐÚNG D giây (tl.set({},{},D) ở cuối). KHÔNG tự play, KHÔNG setTimeout/requestAnimationFrame, KHÔNG random, KHÔNG repeat:-1.\n'+common();}
-function userMsg(desc,D,autoDur){var t='Thời lượng D = '+(autoDur?'bạn tự chọn hợp lý (5–60 giây), ghi đúng vào data-duration và timeline':D+' giây')+'. Phong cách: '+$('mo-s').value+'.\nYêu cầu: '+desc;
+function userMsg(desc,D,autoDur){var t='Thời lượng D = '+(autoDur?'bạn tự chọn hợp lý (5–60 giây), ghi đúng vào data-duration và timeline':D+' giây')+'. Phong cách: '+$('mo-s').value+'.\nYêu cầu: '+desc+(S.story&&S.storyOK?storyText():(S.brief?'\n\n===== TÀI LIỆU NGUỒN (dùng đúng nội dung) =====\n'+clip(S.brief,12000):''))+(TYPE_GUIDE[$('mo-type').value]?'\nLOẠI VIDEO: '+TYPE_GUIDE[$('mo-type').value]:'');
  if(S.voice&&S.cues.length)t+='\n\nLỜI THOẠI (giọng đọc dài '+S.voice.dur.toFixed(1)+'s, bắt đầu ở giây 0.5) — dựng cảnh KHỚP từng câu theo mốc:\n'+S.cues.map(function(c){return '['+c.start+'-'+c.end+'] '+c.text}).join('\n');
  if(S.voice&&$('mo-sub').checked)t+='\n\nHIỂN THỊ PHỤ ĐỀ đúng các mốc trên.';
  var parts=[{type:'text',text:t}];
@@ -403,7 +421,9 @@ var KA=null;function keepAlive(on){try{if(on){if(KA)return;var C=window.AudioCon
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&KA){try{KA.ctx.resume();}catch(e){}wakeOn&&wakeOn();}});
 function busy(b){keepAlive(b);['mo-go','mo-ed','mo-rec','mo-vtest'].forEach(function(i){$(i).disabled=b;});}
 $('mo-go').onclick=function(){if(!$('mo-p').value.trim())return goRun();return __moTrack('Tạo video · '+M().name,goRun);};
-async function goRun(){var desc=$('mo-p').value.trim();if(!desc){st('Nhập mô tả video trước.');return;}
+async function goRun(){var desc=$('mo-p').value.trim();if(!desc&&!SRC.length&&!$('mo-link').value.trim()){st('Nhập yêu cầu hoặc đính kèm tài liệu / link trước.');return;}if(!desc)desc='Tạo video theo tài liệu nguồn ('+$('mo-type').selectedOptions[0].text+')';
+ if($('mo-plan').checked&&!(S.story&&S.storyOK&&S.storyKey===storyKey())){size();busy(true);try{await planStory(desc);sbRender();$('mo-sb').classList.remove('hide');st('📋 Kịch bản '+S.story.scenes.length+' cảnh đã sẵn sàng — xem, sửa rồi bấm 🎬 Dựng video theo kịch bản.');}catch(e){st('❌ '+e.message);}busy(false);return;}
+ if(!$('mo-plan').checked){S.story=null;S.brief=(SRC.length||$('mo-link').value.trim()||$('mo-note').value.trim())?await gatherBrief():'';}
  size();busy(true);stopAll();try{
  var D=reqDur();
  if(S.imgs.length){st('⏳ Đang chuẩn bị '+S.imgs.length+' ảnh tham chiếu…');await Promise.all(S.imgs.map(function(x,i){return upload(x,i).catch(function(){x.url='';});}));}
@@ -416,6 +436,7 @@ async function goRun(){var desc=$('mo-p').value.trim();if(!desc){st('Nhập mô 
   t=await call([{role:'system',content:sys()},{role:'user',content:um},{role:'assistant',content:t},{role:'user',content:'Bạn CHƯA đưa ảnh tham chiếu vào video. Hãy viết lại TOÀN BỘ video, bắt buộc dùng đủ '+S.imgs.length+' ảnh qua các địa chỉ "ref://1"…"ref://'+S.imgs.length+'" như hướng dẫn, dựng cảnh theo nội dung ảnh.'}],'medium');}
  var me=await musicP;if(me)st('⚠ Nhạc nền chưa tạo được: '+me.message);load(extract(t),D);
  await waitReady();if(needImgs()&&S.imgSeen&&!S.imgSeen.secs.length&&!S.imgSeen.canvas){await fixImgs();}
+ try{await qa();}catch(e){st('⚠ Bước tự kiểm tra lỗi: '+e.message);}
  }catch(e){st('❌ '+e.message);}busy(false);};
 $('mo-ed').onclick=function(){if(!S.html||!$('mo-e').value.trim())return edRun();return __moTrack('Sửa video',edRun);};
 async function edRun(){var e=$('mo-e').value.trim();if(!S.html){st('Chưa có video để sửa.');return;}if(!e)return;busy(true);stopAll();st('⏳ '+M().name+' đang sửa: '+e.slice(0,60)+'…');
@@ -451,7 +472,7 @@ $('mo-auto').onclick=async function(){var tl=tlx();if(!tl){st('Chưa có video.'
  d.documentElement.style.filter=f0;tl.time(0);show(0);var avg=sum/n,t=Math.max(.55,Math.min(1.2,.45/Math.max(.05,avg)));
  $('mo-bri').value=Math.round(t*100);$('mo-con').value=avg>.6?110:100;grade();st('✔ Độ sáng trung bình '+Math.round(avg*100)+'% → chỉnh độ sáng '+Math.round(t*100)+'%. Áp dụng cả khi xuất MP4.');
 }catch(e){st('❌ Không đo được độ sáng: '+e.message);}};
-function load(h,D){S.html=h;S._ready=null;var r=render(h),f=$('mo-if'),pre=PRE+'<script>window.__W='+S.W+';window.__H='+S.H+';<\/script>'+FIT+(S.imgs.length?refPre():'');f.srcdoc=/<head[^>]*>/i.test(r)?r.replace(/<head[^>]*>/i,function(m){return m+pre}):pre+r;f.onload=function(){var n=0;(function w(){var tl=tlx();if(!tl&&n++<40)return setTimeout(w,200);
+function load(h,D){S.html=h;S._ready=null;var r=render(h),f=$('mo-if'),pre=PRE+'<script>window.__errs=[];addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="SCRIPT"&&t.src)__errs.push("Không tải được thư viện "+t.src);else if(e.message)__errs.push(e.message+(e.lineno?" (dòng "+e.lineno+")":""))},true);addEventListener("unhandledrejection",function(e){__errs.push(String(e.reason&&e.reason.message||e.reason))});window.__W='+S.W+';window.__H='+S.H+';<\/script>'+FIT+(S.imgs.length?refPre():'');f.srcdoc=/<head[^>]*>/i.test(r)?r.replace(/<head[^>]*>/i,function(m){return m+pre}):pre+r;f.onload=function(){var n=0;(function w(){var tl=tlx();if(!tl&&n++<40)return setTimeout(w,200);
  if(!tl){st('⚠ Video chưa chạy được (thiếu timeline). Bấm Sửa với yêu cầu: "sửa lỗi để video chạy được".');return;}
  S.dur=Math.max(D||0,tl.duration()||0)||S.dur;tl.progress(0).pause();show(0);
  S.imgSeen=needImgs()?imgSeen(tl):null;S._ready=S.html;tl.progress(0).pause();show(0);try{window.__moAutosave&&__moAutosave();}catch(e){}var cb=(S.html.match(/<!--\s*Kết hợp:\s*([\s\S]*?)-->/i)||[])[1];grade();st('✔ Xong — '+S.dur.toFixed(1)+'s · '+S.W+'×'+S.H+(S.voice?' · có giọng đọc':'')+(needImgs()?(S.imgSeen&&S.imgSeen.secs.length?' · ✅ ảnh hiển thị rõ ở giây '+S.imgSeen.secs[0].toFixed(1)+'–'+S.imgSeen.secs[S.imgSeen.secs.length-1].toFixed(1):S.imgSeen&&S.imgSeen.canvas?' · ảnh dùng trong cảnh 3D/WebGL':' · ⚠ ảnh CHƯA hiển thị rõ — bấm "📌 Đưa ảnh vào" để AI dựng lại'):'')+'. Bấm ▶ để xem, ⬇ để xuất MP4.'+(cb?'\n🤖 Đã kết hợp: '+cb.trim().slice(0,300):''));})();};fit();}
@@ -626,12 +647,12 @@ function snapshot(name){var f={},r={};fields().forEach(function(el){f[el.id]=(el
    imgs:S.imgs.map(function(x){return {name:x.name,data:x.data,url:x.url}}),
    voice:S.voice?{buf:S.voice.buf||null,url:/^https?:/.test(S.voice.url||'')?S.voice.url:'',text:S.voice.text,dur:S.voice.dur,key:S.voice.key||'',name:S.voice.name||''}:null,
    music:S.music?{buf:S.music.buf||null,src:S.music.src,key:S.music.key,url:S.music.url||''}:null},
-  songs:(MR.songs||[]).map(function(x){return {name:x.name,desc:x.desc,url:x.url,buf:x.buf,dur:x.dur,n:x.n,c:x.box&&x.box.c||0,gen:x.gen}}),note:$('mo-mnote').textContent};}
+  story:S.story||null,storyOK:!!S.storyOK,brief:S.brief||'',src:SRC.map(function(x){return {name:x.name,kind:x.kind,text:x.text,err:x.err||''}}),songs:(MR.songs||[]).map(function(x){return {name:x.name,desc:x.desc,url:x.url,buf:x.buf,dur:x.dur,n:x.n,c:x.box&&x.box.c||0,gen:x.gen}}),note:$('mo-mnote').textContent};}
 function restore(p){stopAll();try{mrStop();}catch(e){}
  Object.keys(p.fields||{}).forEach(function(id){var el=$(id);if(!el)return;if(el.type==='checkbox'||el.type==='radio')el.checked=!!p.fields[id];else el.value=p.fields[id];});
  document.querySelectorAll('#mr-in input').forEach(function(el,i){if(p.instr&&('in'+i) in p.instr)el.checked=p.instr['in'+i];});
  var k=document.querySelector('input[name="mr-k"][value="'+(p.kind||'vocal')+'"]');if(k)k.checked=true;
- var s=p.S||{};S.html=s.html||'';S.dur=s.dur||15;S.lastPrompt=s.lastPrompt||'';S.lib=s.lib;S.cues=s.cues||[];S.imgs=(s.imgs||[]).slice();
+ S.story=p.story||null;S.storyOK=!!p.storyOK;S.brief=p.brief||'';SRC=(p.src||[]).slice();srcList();S.storyKey=null;var s=p.S||{};S.html=s.html||'';S.dur=s.dur||15;S.lastPrompt=s.lastPrompt||'';S.lib=s.lib;S.cues=s.cues||[];S.imgs=(s.imgs||[]).slice();
  S.voice=s.voice?{buf:s.voice.buf,url:s.voice.url||(s.voice.buf?URL.createObjectURL(new Blob([s.voice.buf])):''),blob:s.voice.buf?URL.createObjectURL(new Blob([s.voice.buf])):'',text:s.voice.text,dur:s.voice.dur,key:s.voice.key,name:s.voice.name}:null;
  S.music=s.music?{buf:s.music.buf,src:s.music.src,key:s.music.key,url:s.music.url}:null;
  MR.songs=(p.songs||[]).map(function(x){return {name:x.name,desc:x.desc,url:x.url,buf:x.buf,dur:x.dur,n:x.n||1,gen:x.gen,box:{c:x.c||0}}});MR.cur=-1;MR.ab=null;MR.gens=MR.songs.reduce(function(a,x){return Math.max(a,x.gen||0)},0);
@@ -661,6 +682,100 @@ $('mo-pimp').onclick=function(){$('mo-pfile').click();};
 $('mo-pfile').onchange=function(){var f=this.files[0];if(!f)return;f.text().then(function(t){var p=JSON.parse(t,function(k,v){return v&&typeof v==='object'&&v.__ab!=null?unb64(v.__ab):v;});if(!p||!p.fields)throw new Error('File không phải dự án Motion Studio');
  restore(p);return ptx('readwrite',function(o){return o.put(p)});}).then(function(){plist();}).catch(function(e){st('❌ Mở file lỗi: '+e.message);});this.value='';};
 plist();
+/* ===================== BỘ NÃO ĐẠO DIỄN: đọc tài liệu → kịch bản → dựng → tự kiểm tra ===================== */
+var SRC=[];
+function loadLib(url,glob){return new Promise(function(res,rej){if(window[glob])return res(window[glob]);var s=document.createElement('script');s.src=url;s.onload=function(){window[glob]?res(window[glob]):rej(new Error('Không nạp được '+glob))};s.onerror=function(){rej(new Error('Không nạp được thư viện đọc tệp'))};document.head.appendChild(s);});}
+function clip(t,n){t=String(t||'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();return t.length>n?t.slice(0,n)+'\n…(đã cắt bớt)':t;}
+function htmlDigest(raw){var d=new DOMParser().parseFromString(raw,'text/html'),out=[];var ti=d.querySelector('title');if(ti)out.push('TIÊU ĐỀ ỨNG DỤNG: '+ti.textContent.trim());
+ var seen={};function add(lbl,el){var t=(el.textContent||el.getAttribute('placeholder')||el.getAttribute('title')||el.getAttribute('aria-label')||el.value||'').replace(/\s+/g,' ').trim();if(!t||t.length>140||seen[lbl+t])return;seen[lbl+t]=1;out.push(lbl+t);}
+ d.querySelectorAll('h1,h2,h3,h4').forEach(function(e){add('# ',e)});d.querySelectorAll('nav a,[role=tab],.tab,button').forEach(function(e){add('[Nút] ',e)});
+ d.querySelectorAll('label,th').forEach(function(e){add('[Nhãn] ',e)});d.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(function(e){add('[Ô nhập] ',e)});d.querySelectorAll('select').forEach(function(e){var o=[].slice.call(e.options).slice(0,8).map(function(x){return x.textContent.trim()}).join(' / ');if(o)out.push('[Chọn] '+o);});
+ d.querySelectorAll('script,style,noscript,template,svg').forEach(function(e){e.remove()});var body=(d.body&&d.body.textContent||'').replace(/\s+/g,' ').trim();
+ return 'CẤU TRÚC GIAO DIỆN (tiêu đề, nút, nhãn, ô nhập):\n'+clip(out.join('\n'),16000)+'\n\nNỘI DUNG CHỮ TRÊN TRANG:\n'+clip(body,12000);}
+async function readSrc(f){var ext=(f.name.split('.').pop()||'').toLowerCase(),t='';
+ if(/^image\//.test(f.type)){var d=await new Promise(function(r){var rd=new FileReader();rd.onload=function(){r(rd.result)};rd.readAsDataURL(f);});d=await shrink(d,1280);S.imgs.push({name:f.name,data:d,url:''});thumbs();$('mo-use').checked=true;return {name:f.name,kind:'ảnh',text:'(ảnh — đã thêm vào Ảnh tham chiếu '+S.imgs.length+')'};}
+ if(ext==='html'||ext==='htm'){t=htmlDigest(await f.text());return {name:f.name,kind:'ứng dụng',text:t};}
+ if(ext==='pdf'){var pj=await loadLib('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','pdfjsLib');pj.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  var doc=await pj.getDocument({data:await f.arrayBuffer()}).promise,n=Math.min(doc.numPages,40),pg=[];for(var i=1;i<=n;i++){var c=await (await doc.getPage(i)).getTextContent();pg.push('— Trang '+i+' —\n'+c.items.map(function(x){return x.str}).join(' '));}return {name:f.name,kind:'PDF '+doc.numPages+' tr',text:pg.join('\n')};}
+ if(ext==='docx'){var mm=await loadLib('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js','mammoth');var r=await mm.extractRawText({arrayBuffer:await f.arrayBuffer()});return {name:f.name,kind:'Word',text:r.value};}
+ if(ext==='xlsx'||ext==='xls'){var X=await loadLib('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js','XLSX');var wb=X.read(await f.arrayBuffer(),{type:'array'});return {name:f.name,kind:'Excel',text:wb.SheetNames.slice(0,6).map(function(n){return '— Sheet '+n+' —\n'+clip(X.utils.sheet_to_csv(wb.Sheets[n]),6000)}).join('\n')};}
+ return {name:f.name,kind:'văn bản',text:await f.text()};}
+function srcList(){$('mo-srcl').innerHTML=SRC.map(function(x,i){return '<span title="'+(x.err||'').replace(/"/g,'')+'">'+(x.err?'⚠ ':'📄 ')+x.name.replace(/</g,'&lt;')+' · '+(x.err?'lỗi đọc':x.kind+' · '+Math.round((x.text||'').length/100)/10+'k ký tự')+'<b data-i="'+i+'">×</b></span>';}).join('');
+ $('mo-srcl').querySelectorAll('b').forEach(function(b){b.onclick=function(){SRC.splice(+b.getAttribute('data-i'),1);srcList();S.story=null;};});}
+$('mo-src').onchange=async function(){var fs=[].slice.call(this.files);this.value='';for(var i=0;i<fs.length;i++){st('⏳ Đang đọc '+fs[i].name+'…');try{SRC.push(await readSrc(fs[i]));}catch(e){SRC.push({name:fs[i].name,kind:'',text:'',err:e.message});}srcList();}S.story=null;st('✔ Đã đọc '+fs.length+' tệp. Nhập yêu cầu rồi bấm ✨ Tạo video.');};
+async function readLink(u){u=u.trim();if(!u)return null;var yt=/youtu\.?be/.test(u),out={name:u,kind:yt?'YouTube':'web',text:''};
+ try{var o=await (await fetch('https://noembed.com/embed?url='+encodeURIComponent(u))).json();if(o&&o.title)out.text+='TIÊU ĐỀ: '+o.title+(o.author_name?'\nKÊNH/TÁC GIẢ: '+o.author_name:'')+'\n';}catch(e){}
+ try{var r=await fetch('https://r.jina.ai/'+u,{headers:{Accept:'text/plain'}});if(r.ok){out.text+=clip(await r.text(),20000);}}catch(e){}
+ if(out.text.length<200)out.text+='\n(Không đọc được đầy đủ nội dung link — hãy dán phụ đề / ý chính vào ô Ghi chú để video chính xác hơn.)';return out;}
+var LINKC={};
+async function gatherBrief(){var parts=[],link=$('mo-link').value.trim();
+ if(link){if(!LINKC[link]){st('⏳ Đang đọc link…');LINKC[link]=await readLink(link);}parts.push('### NGUỒN: '+LINKC[link].kind+' '+link+'\n'+LINKC[link].text);}
+ SRC.forEach(function(x){if(!x.err)parts.push('### NGUỒN: '+x.kind+' — '+x.name+'\n'+x.text);});
+ var n=$('mo-note').value.trim();if(n)parts.push('### GHI CHÚ CỦA NGƯỜI DÙNG\n'+n);
+ return clip(parts.join('\n\n'),45000);}
+var TYPE_GUIDE={free:'',guide:'VIDEO HƯỚNG DẪN SỬ DỤNG: mở đầu nêu ứng dụng giúp gì; mỗi cảnh = 1 bước thao tác; DỰNG LẠI giao diện ứng dụng bằng HTML/CSS (mockup cửa sổ/điện thoại với đúng tên nút, nhãn, ô nhập trong tài liệu), con trỏ chuột/ngón tay di chuyển và bấm, vùng đang thao tác được làm nổi (highlight, zoom), số bước lớn ở góc; kết thúc bằng tóm tắt các bước.',
+ product:'VIDEO GIỚI THIỆU SẢN PHẨM: hook 3 giây đầu, cảnh sản phẩm 3D đẹp, 3–4 lợi ích chính có icon, thông số/thành phần, cách dùng, kêu gọi hành động.',
+ knowledge:'VIDEO CHIA SẺ KIẾN THỨC: câu hỏi mở đầu gây tò mò, từng ý chính minh hoạ bằng infographic/biểu tượng/số liệu động, ví dụ thực tế, tổng kết 3 ý.',
+ summary:'VIDEO TÓM TẮT: nêu nguồn, 3–6 ý quan trọng nhất theo đúng nội dung nguồn (không bịa), mỗi ý 1 cảnh infographic, kết luận.',
+ ads:'VIDEO QUẢNG CÁO: nhịp nhanh, hook mạnh, giá/ưu đãi to rõ, đếm ngược/khan hiếm, CTA rõ ràng cuối video.',
+ dealer:'VIDEO TUYỂN ĐẠI LÝ: lợi ích hợp tác (chiết khấu, hỗ trợ, chính sách), sản phẩm chủ lực, quy trình đăng ký 3 bước, CTA liên hệ.',
+ training:'VIDEO ĐÀO TẠO NỘI BỘ: mục tiêu bài học, các bước quy trình đánh số, lưu ý quan trọng/cảnh báo nổi bật, câu hỏi kiểm tra nhanh cuối video.'};
+function storyKey(){return [$('mo-p').value,$('mo-type').value,$('mo-link').value,$('mo-note').value,SRC.map(function(x){return x.name}).join('|'),$('mo-d').value,$('mo-a').value,lib(),$('mo-vm').value].join('§');}
+function libName(l){return {three:'3D three.js',pixi:'PixiJS',gsap:'GSAP/HTML'}[l]||l;}
+async function planStory(desc){var brief=await gatherBrief(),D=reqDur(),L=lib(),tp=$('mo-type').value;
+ st('⏳ '+M().name+' đang phân tích tài liệu & lập kịch bản…');
+ var q='Bạn là ĐẠO DIỄN video motion graphics chuyên nghiệp. Phân tích yêu cầu và tài liệu nguồn, rồi lập KỊCH BẢN PHÂN CẢNH chi tiết.\n'+
+  'YÊU CẦU: '+(desc||'Tạo video theo tài liệu nguồn')+'\nLOẠI VIDEO: '+$('mo-type').selectedOptions[0].text+'. '+(TYPE_GUIDE[tp]||'')+
+  '\nKHUNG: '+S.W+'×'+S.H+(S.H>S.W?' (DỌC)':'')+'. THỜI LƯỢNG: '+(D?D+' giây (tổng các cảnh phải đúng bằng '+D+')':'tự chọn hợp lý theo nội dung (thường 20–60 giây)')+
+  '. PHONG CÁCH: '+$('mo-s').value+'. THƯ VIỆN: '+(L==='auto'||L==='cine3d'?'tự chọn cho từng cảnh: "three" cho cảnh sản phẩm/vật thể/không gian 3D điện ảnh, "pixi" cho ánh sáng, hạt, hiệu ứng ảnh, "gsap" cho chữ động, infographic, mockup giao diện':'chỉ dùng "'+({gsap:'gsap',pixi:'pixi',three:'three'}[L]||'gsap')+'"')+
+  '. ẢNH THAM CHIẾU: '+(S.imgs.length?S.imgs.length+' ảnh (Ảnh 1…'+S.imgs.length+') — gán ảnh phù hợp vào cảnh':'không có')+'. '+($('mo-vm').value!=='none'?'CÓ lời thuyết minh: viết lời cho TỪNG cảnh, tiếng Việt tự nhiên, ~2.6 từ/giây vừa đúng độ dài cảnh.':'KHÔNG thuyết minh (narration để "").')+
+  '\nNguyên tắc: nội dung lấy ĐÚNG từ tài liệu nguồn, không bịa số liệu; mỗi cảnh 3–8 giây; nhịp có mở – thân – kết; chữ trên màn hình ngắn (≤ 10 từ/dòng); mỗi cảnh có chuyển động máy quay/chuyển cảnh riêng, không lặp lại.'+
+  '\nTRẢ VỀ DUY NHẤT JSON trong khối ```json``` dạng: {"title":"","duration":số,"palette":["#hex","#hex","#hex"],"font":"tên Google Font hỗ trợ tiếng Việt","mood":"","music":"gợi ý nhạc nền","scenes":[{"start":0,"end":5,"lib":"three|pixi|gsap","visual":"mô tả hình ảnh & chuyển động chi tiết","text":"chữ hiện trên màn hình","narration":"lời thuyết minh","images":[1],"transition":"cách chuyển sang cảnh sau"}]}'+
+  (brief?'\n\n===== TÀI LIỆU NGUỒN =====\n'+brief:'');
+ var parts=[{type:'text',text:q}];S.imgs.slice(0,6).forEach(function(x){parts.push({type:'image_url',image_url:{url:x.url||x.data}})});
+ var t=await call([{role:'user',content:parts}],'high'),m=t.match(/```json\s*([\s\S]*?)```/i)||t.match(/(\{[\s\S]*\})/),j;
+ try{j=JSON.parse(m?m[1]:t);}catch(e){throw new Error('AI trả kịch bản không đúng định dạng — bấm Tạo lại');}
+ if(!j.scenes||!j.scenes.length)throw new Error('Kịch bản rỗng — bấm Tạo lại');
+ j.scenes.forEach(function(s){s.start=+s.start||0;s.end=+s.end||s.start+5;s.lib=/three|pixi|gsap/.test(s.lib)?s.lib:'gsap';});
+ j.duration=D||+j.duration||j.scenes[j.scenes.length-1].end;S.story=j;S.storyKey=storyKey();S.storyOK=false;S.brief=brief;return j;}
+function sbRender(){var j=S.story;if(!j)return;$('mo-sbinfo').innerHTML='<b>'+(j.title||'').replace(/</g,'&lt;')+'</b> · '+(+j.duration||0).toFixed(0)+' giây · '+j.scenes.length+' cảnh · màu '+(j.palette||[]).map(function(c){return '<span style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;background:'+c+'"></span>'}).join(' ')+' · font '+(j.font||'')+(j.music?'<br>🎵 '+String(j.music).replace(/</g,'&lt;'):'');
+ $('mo-sbl').innerHTML=j.scenes.map(function(s,i){return '<div class="sc" data-i="'+i+'"><div class="hd">Cảnh '+(i+1)+' <input type="text" data-k="start" value="'+s.start+'">→<input type="text" data-k="end" value="'+s.end+'">giây <select data-k="lib">'+['gsap','pixi','three'].map(function(l){return '<option value="'+l+'"'+(s.lib===l?' selected':'')+'>'+libName(l)+'</option>'}).join('')+'</select>'+(s.images&&s.images.length?'🖼 Ảnh '+s.images.join(', '):'')+'<button class="del" type="button" title="Xoá cảnh">🗑</button></div>'+
+  '<label>Hình ảnh &amp; chuyển động</label><textarea data-k="visual">'+(s.visual||'').replace(/</g,'&lt;')+'</textarea><label>Chữ trên màn hình</label><textarea data-k="text" style="min-height:34px">'+(s.text||'').replace(/</g,'&lt;')+'</textarea>'+($('mo-vm').value!=='none'?'<label>Lời thuyết minh</label><textarea data-k="narration">'+(s.narration||'').replace(/</g,'&lt;')+'</textarea>':'')+'</div>';}).join('');
+ $('mo-sbl').querySelectorAll('.del').forEach(function(b){b.onclick=function(){sbRead();S.story.scenes.splice(+b.closest('.sc').getAttribute('data-i'),1);sbRender();};});}
+function sbRead(){var j=S.story;$('mo-sbl').querySelectorAll('.sc').forEach(function(el){var s=j.scenes[+el.getAttribute('data-i')];el.querySelectorAll('[data-k]').forEach(function(f){var k=f.getAttribute('data-k');s[k]=(k==='start'||k==='end')?(+String(f.value).replace(',','.')||0):f.value;});});
+ j.scenes.sort(function(a,b){return a.start-b.start});if(!reqDur())j.duration=Math.max(j.duration||0,j.scenes[j.scenes.length-1].end);}
+$('mo-sbx').onclick=function(){$('mo-sb').classList.add('hide');};
+$('mo-sbadd').onclick=function(){sbRead();var l=S.story.scenes[S.story.scenes.length-1]||{end:0};S.story.scenes.push({start:l.end,end:l.end+5,lib:'gsap',visual:'',text:'',narration:''});S.story.duration=l.end+5;sbRender();};
+$('mo-sbre').onclick=function(){$('mo-sb').classList.add('hide');S.story=null;$('mo-go').click();};
+$('mo-sbok').onclick=function(){sbRead();S.storyOK=true;S.storyKey=storyKey();$('mo-sb').classList.add('hide');
+ if($('mo-vm').value==='auto'){var nar=S.story.scenes.map(function(s){return (s.narration||'').trim()}).filter(Boolean).join(' ');if(nar)$('mo-vt').value=nar;}
+ if(!reqDur()&&S.story.duration)$('mo-d').value=Math.round(S.story.duration);S.storyKey=storyKey();$('mo-go').click();};
+function storyText(){var j=S.story;if(!j||!S.storyOK)return '';
+ return '\n\n===== KỊCH BẢN ĐÃ DUYỆT — BẮT BUỘC làm ĐÚNG từng cảnh, ĐÚNG thư viện ghi cho từng cảnh, ĐÚNG mốc thời gian =====\nTiêu đề: '+(j.title||'')+'\nBảng màu: '+(j.palette||[]).join(', ')+' · Font: '+(j.font||'')+' (nạp từ Google Fonts, hỗ trợ tiếng Việt) · Cảm xúc: '+(j.mood||'')+'\n'+
+  j.scenes.map(function(s,i){return 'CẢNH '+(i+1)+' ['+s.start+'s → '+s.end+'s] THƯ VIỆN: '+libName(s.lib)+(s.images&&s.images.length?' · ẢNH: '+s.images.map(function(n){return 'ref://'+n}).join(', '):'')+'\n  Hình & chuyển động: '+(s.visual||'')+'\n  Chữ: '+(s.text||'')+'\n  Chuyển cảnh: '+(s.transition||'mượt, có chủ đích');}).join('\n')+
+  '\nYÊU CẦU KỸ THUẬT KHI KẾT HỢP: nạp ĐỦ các thư viện mà các cảnh dùng ('+libsOf(j).map(libName).join(', ')+'); mỗi cảnh chỉ hiện lớp của mình (autoAlpha 0/1 qua tl); cảnh 3D phải có canvas three.js thật với ánh sáng/vật liệu đẹp; cảnh PixiJS phải có canvas Pixi thật; tất cả render trong cùng tl.eventCallback("onUpdate").'+
+  (S.brief?'\n\n===== TRÍCH TÀI LIỆU NGUỒN (để dùng đúng chữ, đúng tên nút/nhãn) =====\n'+clip(S.brief,9000):'');}
+function libsOf(j){var o=[];(j.scenes||[]).forEach(function(s){if(o.indexOf(s.lib)<0)o.push(s.lib)});if(o.indexOf('gsap')<0)o.push('gsap');return o;}
+/* ---------- KIỂM TRA SAU KHI DỰNG: lỗi chạy + thiếu thư viện + (tuỳ chọn) AI xem hình ---------- */
+function issues(){var w=$('mo-if').contentWindow,h=S.html,out=[];try{(w.__errs||[]).slice(0,6).forEach(function(e){out.push('Lỗi khi chạy: '+e);});}catch(e){}
+ if(S.story&&S.storyOK){var L=libsOf(S.story);if(L.indexOf('three')>=0&&!/three(\.min)?\.js|three@/i.test(h))out.push('Kịch bản có cảnh 3D nhưng KHÔNG nạp three.js');if(L.indexOf('three')>=0&&!/WebGLRenderer/.test(h))out.push('Không có THREE.WebGLRenderer cho cảnh 3D');
+  if(L.indexOf('pixi')>=0&&!/pixi(\.min)?\.js|pixi\.js@/i.test(h))out.push('Kịch bản có cảnh PixiJS nhưng KHÔNG nạp pixi.js');if(L.indexOf('pixi')>=0&&!/PIXI\.Application/.test(h))out.push('Không tạo PIXI.Application cho cảnh PixiJS');}
+ try{var tl=tlx();if(tl&&Math.abs((tl.duration()||0)-S.dur)>1.5)out.push('Timeline dài '+(tl.duration()||0).toFixed(1)+'s, khác thời lượng yêu cầu '+S.dur+'s');}catch(e){}
+ return out;}
+async function shots(n){var w=$('mo-if').contentWindow,d=w.document,tl=tlx(),out=[];if(!w.MOX){var sc=d.createElement('script');sc.textContent=$('mo-mp4-kit').textContent;d.head.appendChild(sc);}
+ for(var k=0;k<n;k++){var t=S.dur*(k+.5)/n;tl.time(t);await sleep(60);var cv=await w.MOX.domToCanvas(d.documentElement,{width:S.W,height:S.H,scale:Math.min(1,520/Math.max(S.W,S.H)),backgroundColor:'#000'});out.push({t:t,url:cv.toDataURL('image/jpeg',.72)});}
+ tl.time(0);show(0);return out;}
+async function repair(list,label){st('⏳ '+label+': '+list.slice(0,2).join(' · ').slice(0,120)+'…');var parts=userMsg(S.lastPrompt,S.dur,false);
+ parts[0].text='VIDEO HIỆN TẠI CÓ VẤN ĐỀ — sửa TẤT CẢ:\n- '+list.join('\n- ')+'\n\nMã hiện tại:\n```html\n'+S.html+'\n```\n\nBối cảnh:\n'+parts[0].text+'\n\nTrả lại TOÀN BỘ HTML đã sửa trong khối ```html```.';
+ var t=await call([{role:'system',content:sys()},{role:'user',content:parts}],'medium');S.prevHtml=S.html;load(extract(t),S.dur);await waitReady();}
+async function qa(){var list=issues();if(list.length){await repair(list,'Tự sửa lỗi');list=issues();if(list.length){st('⚠ Còn lỗi: '+list.join(' · ').slice(0,200)+' — bấm ✏️ Sửa hoặc Tạo lại.');return;}}
+ if(!$('mo-qa').checked)return;var base=$('mo-st').textContent.replace(/^✔ /,'');st('⏳ AI đang xem thử 4 khung hình để kiểm tra chất lượng…');var sh;try{sh=await shots(4);}catch(e){return;}
+ var parts=[{type:'text',text:'Bạn là GIÁM ĐỊNH CHẤT LƯỢNG video motion. Đây là 4 khung hình ở giây '+sh.map(function(x){return x.t.toFixed(1)}).join(', ')+' của video '+S.W+'×'+S.H+'.'+storyText()+
+  '\n\nKiểm tra: chữ bị cắt/tràn/chồng lên nhau, khung trống hoặc quá tối/quá sáng, ảnh tham chiếu không hiện, cảnh 3D/Pixi không thấy, bố cục không cân, màu không ăn khớp, khác kịch bản. Nếu ĐẠT chất lượng cao, chỉ trả lời đúng một chữ: ĐẠT. Nếu chưa đạt, liệt kê ngắn các lỗi rồi trả lại TOÀN BỘ HTML đã sửa trong khối ```html``` (giữ timeline, thời lượng, quy tắc).\n\nMã hiện tại:\n```html\n'+S.html+'\n```'}];
+ sh.forEach(function(x){parts.push({type:'image_url',image_url:{url:x.url}})});
+ var t=await call([{role:'system',content:sys()},{role:'user',content:parts}],'medium');
+ if(/```html/i.test(t)){var prev=S.html,dur=S.dur;try{load(extract(t),dur);await waitReady();if(issues().length){load(prev,dur);await waitReady();st('✔ Đã kiểm tra — giữ bản cũ vì bản nâng cấp có lỗi.');}else{S.prevHtml=prev;st('✔ AI đã kiểm tra & nâng cấp hình. '+$('mo-st').textContent.replace(/^✔ /,''));}}catch(e){load(prev,dur);}}
+ else st('✔ AI kiểm tra: ĐẠT chất lượng. '+base);}
 size();vmUI();mmUI();
 /* thu gọn từng mục: bấm tiêu đề để mở/đóng; điện thoại mặc định thu gọn mục ít dùng */
 (function(){var mob=matchMedia('(max-width:760px)').matches;document.querySelectorAll('#mo .l h4').forEach(function(h){var sec=document.createElement('div');sec.className='sec';
