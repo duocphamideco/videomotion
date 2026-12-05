@@ -96,11 +96,11 @@
 <div class="pw"><input id="mo-gp" type="password" placeholder="Mật khẩu" autocomplete="current-password"><button type="button" class="eye" id="mo-eye" title="Hiện / ẩn mật khẩu">👁</button></div>
 <label class="ck" style="justify-content:center;margin-top:10px"><input type="checkbox" id="mo-rem" checked> Ghi nhớ trên máy này</label>
 <button class="b full" type="submit">Vào ứng dụng</button><div class="err" id="mo-ge"></div></form></div><div class="w">
-<div class="l"><h3>🎬 Motion Studio <small style="font-size:11px;color:#7dd3fc">v14</small> · <span id="mo-mn">MR DŨNG - Video cao cấp</span></h3><div class="pbar"><div class="row" style="align-items:flex-end"><div style="flex:2"><label>📁 Tên dự án</label><input id="mo-pj" type="text" placeholder="VD: Video UVS tháng 12"></div></div>
+<div class="l"><h3>🎬 Motion Studio <small style="font-size:11px;color:#7dd3fc">v16</small> · <span id="mo-mn">MR DŨNG - Video cao cấp</span></h3><div class="pbar"><div class="row" style="align-items:flex-end"><div style="flex:2"><label>📁 Tên dự án</label><input id="mo-pj" type="text" placeholder="VD: Video UVS tháng 12"></div></div>
 <div class="ctl" style="margin-top:6px"><button class="b" id="mo-psave" type="button">💾 Lưu</button><button class="b g" id="mo-popen" type="button">📂 Mở</button><button class="b g" id="mo-pexp" type="button">⬇ Tải file</button><button class="b g" id="mo-pimp" type="button">⬆ Mở file</button><button class="b g" id="mo-pnew" type="button">＋ Mới</button><input id="mo-pfile" type="file" accept=".mdproj,application/json" class="hide"></div>
 <div class="info" id="mo-plast" style="margin-top:4px"></div></div>
 
-<div class="row"><div><label>Model AI</label><select id="mo-m"><option value="carbon">MR DŨNG - Video cao cấp</option><option value="neon">MR DŨNG - Video chuẩn</option></select></div>
+<div class="row"><div><label>Model AI</label><select id="mo-m"><option value="carbon">MR DŨNG - Video cao cấp</option><option value="neon">MR DŨNG - Video chuẩn</option><option value="terra">MR DŨNG - Video dự phòng (GPT 6.2 Sol)</option></select></div>
 <div><label>Bộ chuyển động</label><select id="mo-lib"><option value="auto">🤖 Tự động – AI chọn &amp; kết hợp</option><option value="gsap">GSAP – chuyển động mượt chuyên nghiệp</option><option value="pixi">PixiJS – hiệu ứng ánh sáng, hạt (WebGL nhanh)</option><option value="three">3D three.js – dựng ảnh thành 3D</option><option value="cine3d">🌟 3D điện ảnh – ánh sáng, bóng, phản chiếu, bloom</option></select></div></div>
 <label>Mô tả video motion</label><textarea id="mo-p" placeholder="VD: Video giới thiệu kem chống nắng UVS: tiêu đề bay vào, 3 ưu điểm hiện lần lượt, logo và hotline ở cuối, tông xanh dương sang trọng"></textarea>
 <div class="row"><div><label>Thời lượng (giây)</label><input id="mo-d" type="text" inputmode="numeric" placeholder="Tự động"></div>
@@ -166,7 +166,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
 if(window.__IDECO_MOTION_STUDIO__)return;window.__IDECO_MOTION_STUDIO__=true;
 var KEY='6a11cd4b360b77e7cd515b8296a00e6a';
 var MODELS={carbon:{name:'MR DŨNG - Video cao cấp',url:'https://api.kie.ai/gemini-4-carbon-openai/v1/chat/completions',model:'gemini-4-carbon'},
- neon:{name:'MR DŨNG - Video chuẩn',url:'https://api.kie.ai/gemini-4-neon-openai/v1/chat/completions',model:'gemini-4-neon'}};
+ neon:{name:'MR DŨNG - Video chuẩn',url:'https://api.kie.ai/gemini-4-neon-openai/v1/chat/completions',model:'gemini-4-neon'},
+ terra:{name:'MR DŨNG - Video dự phòng',url:'https://api.kie.ai/codex/v1/responses',model:'gpt-6-2-sol',api:'responses'}};
 var REGION={
  nam:{scene:'Thu âm thuyết minh tại TP.HCM, người đọc là người Sài Gòn chính gốc.',ctx:'Người đọc sinh ra và lớn lên ở Sài Gòn, chỉ nói giọng miền Nam.',
   style:'GIỌNG MIỀN NAM SÀI GÒN/TP.HCM CHUẨN: "v" đọc gần "d", "gi/d/r" mềm, thanh hỏi và ngã đọc giống nhau, vần "-anh" đọc "-ăn", "-ên/-ênh" đọc "-ơn"; ngữ điệu mềm, ấm, tự nhiên như người Sài Gòn nói. TUYỆT ĐỐI KHÔNG dùng giọng Bắc Hà Nội, KHÔNG giọng Trung, không giọng phát thanh miền Bắc.'},
@@ -238,7 +239,25 @@ function upload(x,i){if(x.url)return Promise.resolve(x.url);var mime=(x.data.mat
 /* ---------- gọi AI (Carbon / Neon) ---------- */
 /* gọi AI: STREAMING (dữ liệu chảy liên tục → không bị mạng di động cắt), tự thử lại khi rớt mạng */
 function txt(c){return Array.isArray(c)?c.map(function(p){return p&&p.text||''}).join(''):(c||'');}
-async function callOnce(msgs,effort,onProg){var m=M(),ctl=new AbortController(),last=Date.now(),idle=setInterval(function(){if(Date.now()-last>180000)ctl.abort();},5000);
+function respInput(msgs){var sysT=[],last=null,parts=[];msgs.forEach(function(x){if(x.role==='system')sysT.push(txt(x.content));});
+ var conv=msgs.filter(function(x){return x.role!=='system'});last=conv[conv.length-1];var hist=conv.slice(0,-1).map(function(x){return (x.role==='assistant'?'TRỢ LÝ':'NGƯỜI DÙNG')+':\n'+txt(typeof x.content==='string'?x.content:(x.content||[]).filter(function(p){return p.type==='text'}))}).join('\n\n');
+ var lt=typeof last.content==='string'?last.content:(last.content||[]).filter(function(p){return p.type==='text'}).map(function(p){return p.text}).join('\n');
+ parts.push({type:'input_text',text:(sysT.length?'HƯỚNG DẪN HỆ THỐNG:\n'+sysT.join('\n\n')+'\n\n':'')+(hist?'HỘI THOẠI TRƯỚC:\n'+hist+'\n\n':'')+'YÊU CẦU:\n'+lt});
+ if(Array.isArray(last.content))last.content.forEach(function(p){if(p.type==='image_url')parts.push({type:'input_image',image_url:String(p.image_url&&p.image_url.url||p.image_url)});});
+ return [{role:'user',content:parts}];}
+async function callResp(m,msgs,effort,onProg){var ctl=new AbortController(),last=Date.now(),idle=setInterval(function(){if(Date.now()-last>180000)ctl.abort();},5000);
+ try{var r=await fetch(m.url,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEY},body:JSON.stringify({model:m.model,stream:true,input:respInput(msgs),reasoning:{effort:effort==='low'?'low':effort==='high'?'high':'medium'}})});
+  var ct=(r.headers.get('content-type')||'').toLowerCase();
+  function fromJson(j){if(typeof j.output_text==='string'&&j.output_text)return j.output_text;var t=[];(j.output||[]).forEach(function(o){(o.content||[]).forEach(function(c){if(c.text)t.push(c.text)})});return t.join('');}
+  if(!r.ok||!r.body||ct.indexOf('stream')<0){var j=await r.json().catch(function(){return{}});if(!r.ok||j.error||(j.code&&j.code!==200&&!j.output))throw new Error((j.error&&(j.error.message||j.error))||j.msg||('HTTP '+r.status));var o0=fromJson(j.response||j);if(!o0)throw new Error(m.name+' không trả nội dung');return o0;}
+  var rd=r.body.getReader(),dec=new TextDecoder(),buf='',out='',done='',err=null;
+  while(true){var x=await rd.read();if(x.done)break;last=Date.now();buf+=dec.decode(x.value,{stream:true});var ls=buf.split('\n');buf=ls.pop();
+   ls.forEach(function(l){l=l.trim();if(l.indexOf('data:')!==0)return;var d=l.slice(5).trim();if(!d||d==='[DONE]')return;try{var o=JSON.parse(d);
+    if(o.type==='response.output_text.delta'&&typeof o.delta==='string')out+=o.delta;else if(o.type==='response.completed'&&o.response)done=fromJson(o.response);
+    else if(o.type==='error'||o.type==='response.failed')err=(o.error&&o.error.message)||(o.response&&o.response.error&&o.response.error.message)||'lỗi';}catch(e){}});if(onProg)onProg(out.length);}
+  out=out||done;if(err&&!out)throw new Error(err);if(!out)throw new Error(m.name+' không trả nội dung');return out;
+ }catch(e){if(e&&e.name==='AbortError')throw new TypeError('Mất kết nối quá 3 phút');throw e;}finally{clearInterval(idle);}}
+async function callOnce(msgs,effort,onProg,mo){var m=mo||M();if(m.api==='responses')return callResp(m,msgs,effort,onProg);var ctl=new AbortController(),last=Date.now(),idle=setInterval(function(){if(Date.now()-last>180000)ctl.abort();},5000);
  try{var r=await fetch(m.url,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEY},body:JSON.stringify({model:m.model,messages:msgs,stream:true,reasoning_effort:effort||'medium',include_thoughts:false})});
   var ct=(r.headers.get('content-type')||'').toLowerCase();
   if(!r.ok||!r.body||ct.indexOf('json')>=0&&ct.indexOf('stream')<0){var j=await r.json().catch(function(){return{}});
@@ -252,9 +271,12 @@ async function callOnce(msgs,effort,onProg){var m=M(),ctl=new AbortController(),
   if(!out&&buf.trim()){try{var o2=JSON.parse(buf.trim());out=txt(o2.choices&&o2.choices[0]&&(o2.choices[0].message||o2.choices[0].delta||{}).content);}catch(e){}}
   if(err&&!out)throw new Error(err);if(!out)throw new Error(m.name+' không trả nội dung');return out;
  }catch(e){if(e&&e.name==='AbortError')throw new TypeError('Mất kết nối quá 3 phút');throw e;}finally{clearInterval(idle);}}
-async function call(msgs,effort){var base=$('mo-st').textContent,lastErr;await wakeOn();
- for(var k=0;k<3;k++){try{return await callOnce(msgs,effort,function(n){$('mo-st').textContent=base.replace(/ · đã nhận.*$/,'')+' · đã nhận '+Math.round(n/1000)+'k ký tự';});}
-  catch(e){lastErr=e;var net=e instanceof TypeError||/fetch|network|kết nối/i.test(e.message);if(!net||k===2)break;$('mo-st').textContent='⚠ Rớt mạng, đang thử lại lần '+(k+2)+'/3…';await sleep(3000*(k+1));}}
+var FB_UNTIL=0;
+function chanDown(e){return /channel_paused|channel unavailable|Antigravity|no capacity|overloaded|UNAVAILABLE|503|502/i.test(e&&e.message||'');}
+async function call(msgs,effort){var base=$('mo-st').textContent,lastErr,useM=null;await wakeOn();
+ if(M().api!=='responses'&&Date.now()<FB_UNTIL)useM=MODELS.terra;
+ for(var k=0;k<3;k++){try{return await callOnce(msgs,effort,function(n){$('mo-st').textContent=base.replace(/ · đã nhận.*$/,'')+' · đã nhận '+Math.round(n/1000)+'k ký tự'+(useM?' (dự phòng GPT 6.2 Sol)':'');},useM);}
+  catch(e){lastErr=e;if(!useM&&M().api!=='responses'&&chanDown(e)){useM=MODELS.terra;FB_UNTIL=Date.now()+30*60000;$('mo-st').textContent='⚠ Kênh Gemini 4 của Kie đang tạm dừng ('+e.message.slice(0,80)+') → tự chuyển sang MR DŨNG - Video dự phòng (GPT 6.2 Sol)…';k--;continue;}var net=e instanceof TypeError||/fetch|network|kết nối/i.test(e.message);if(!net||k===2)break;$('mo-st').textContent='⚠ Rớt mạng, đang thử lại lần '+(k+2)+'/3…';await sleep(3000*(k+1));}}
  var msg=lastErr&&lastErr.message||'lỗi';if(/fetch|network|kết nối/i.test(msg))msg='Mất kết nối mạng khi chờ AI ('+msg+'). Hãy giữ màn hình sáng, không chuyển ứng dụng khác trong lúc tạo, dùng Wi-Fi ổn định rồi bấm Tạo lại.';throw new Error(msg);}
 var WL=null;async function wakeOn(){try{if(navigator.wakeLock&&(!WL||WL.released))WL=await navigator.wakeLock.request('screen');}catch(e){}}
 /* ---------- giọng đọc KIE TTS: khoá vùng miền ---------- */
